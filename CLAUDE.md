@@ -30,7 +30,6 @@ a13i-lab/
 ```
 logo A13I_LAB
 título + bajada   |   meme        ← dos columnas en desktop, apiladas en mobile
-[ 01 ] [ 02 ] [ 03 ] [ 04 ]
 [ 01 ] … [ 06 ]
 [ 07 ] … [ 12 ]                         ← grilla portfolio (hoy son 12)
 madre de Dexter + nota del Mom Test     ← al pie, explica la regla del pitch
@@ -60,7 +59,7 @@ La ficha **nunca** se convierte en una fila horizontal con un thumbnail al costa
 
 | Ancho | Columnas | Qué más cambia |
 |---|---|---|
-| > 820px | 6 fijas (6+2) | el meme a la derecha del título |
+| > 820px | 6 fijas (6+6) | el meme a la derecha del título |
 | 560–820px | 4 | el meme se achica y sube al lado del título; el `+` queda fijo y tenue, porque en touch no hay hover |
 | < 560px | 4 | con 12 fichas, 3 columnas eran 4 filas y el fit bajaba a 0,75 en un iPhone SE (pitch de 8,2px); con 4 son 3 filas y queda en 9,7px. Con 8 fichas eran 3 columnas, porque 2 daban 4 filas y el pitch quedaba en 5px. A ~80px de ancho, "bonaerense" y "movimientos" no entran en un renglón: llevan un guion opcional (`\u00AD`) en el `pitch`. `hyphens:auto` se probó y cortaba media grilla |
 | < 400px o alto < 700px | 2 | el h1 se achica más que el resto: es el bloque más caro y, si paga él, el texto de las fichas queda legible |
@@ -244,7 +243,7 @@ python3 -m http.server 8080
 # http://localhost:8080/index.html
 ```
 
-Push a `main` → auto-deploy en Vercel.
+Push a `main` o a `claude/eloquent-fermi-73ktof` (la rama por defecto, que es la que publica hoy) → auto-deploy en Vercel.
 
 ## 📌 Pendientes
 
