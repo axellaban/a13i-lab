@@ -442,11 +442,17 @@
     .tech-row{ grid-template-columns:repeat(auto-fit, minmax(8.5em, 1fr)); gap:.7em 1.1em; }
   }
 
-  /* Telefono: dos columnas. Tres ya no entran sin que el arte se achique. */
+  /* Telefono: cuatro columnas, tres filas. */
   @media(max-width:560px){
-    /* 3 y no 2: con 8 fichas, dos columnas son cuatro filas y el fit tenia
-       que bajar a 0.47 para que entraran — el pitch quedaba en 5px. */
-    .grid{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:.6em; }
+    /* 4 y no 3: con 12 fichas, tres columnas son cuatro filas y el fit
+       bajaba a 0.75 en un iPhone SE — el pitch quedaba en 8px. Con cuatro
+       son tres filas y vuelve a ~10px (medido en CLAUDE.md). */
+    .grid{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:.6em; }
+    /* A ~80px de ancho, "bonaerense." o "movimientos." no entran en un
+       renglon. hyphens:auto cortaba media grilla; en cambio esas palabras
+       llevan un guion opcional (\u00AD) en el pitch, que solo aparece aca.
+       overflow-wrap es la red por si un pitch nuevo trae otra palabra larga. */
+    .pitch{ overflow-wrap:break-word; }
   }
 
   /* Telefonos angostos o bajos: el titulo es el bloque mas caro, se achica
@@ -956,7 +962,248 @@ const ART = {
       <rect class="as-blk" x="0" y="50" width="48" height="16" rx="3" fill="#1A1410"/>
       <rect class="as-blk" x="0" y="72" width="48" height="16" rx="3" fill="#E15E3F"/>
     </g>
+  </svg>`,
+
+  /* Habita IA: la IA pasa por el ambiente vacio y lo va amoblando */
+  habita: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .hab-sw{ animation:hab-sw 6s ease-in-out infinite; }
+      @keyframes hab-sw{
+        0%{ transform:translateX(0); opacity:0; } 6%{ opacity:1; }
+        46%{ transform:translateX(166px); opacity:1; } 52%,100%{ transform:translateX(166px); opacity:0; }
+      }
+      .hab-a1{ animation:hab-a1 6s ease-out infinite; }
+      .hab-a2{ animation:hab-a2 6s ease-out infinite; }
+      .hab-a3{ animation:hab-a3 6s ease-out infinite; }
+      .hab-a4{ animation:hab-a4 6s ease-out infinite; }
+      @keyframes hab-a1{ 0%,10%{ opacity:0; transform:translateY(-5px); } 16%,88%{ opacity:1; transform:none; } 95%,100%{ opacity:0; } }
+      @keyframes hab-a2{ 0%,20%{ opacity:0; transform:translateY(-5px); } 26%,88%{ opacity:1; transform:none; } 95%,100%{ opacity:0; } }
+      @keyframes hab-a3{ 0%,30%{ opacity:0; transform:translateY(-5px); } 36%,88%{ opacity:1; transform:none; } 95%,100%{ opacity:0; } }
+      @keyframes hab-a4{ 0%,40%{ opacity:0; transform:translateY(-5px); } 46%,88%{ opacity:1; transform:none; } 95%,100%{ opacity:0; } }
+      @media(prefers-reduced-motion:reduce){
+        .hab-a1,.hab-a2,.hab-a3,.hab-a4{ animation:none; opacity:1; transform:none; }
+        .hab-sw{ animation:none; opacity:0; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <rect x="14" y="12" width="172" height="80" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="2"/>
+    <path d="M14 92 L186 92 L186 116 L14 116 z" fill="#F7F0E4" stroke="#E2CDB4" stroke-width="2"/>
+    <g stroke="#EAD9C8" stroke-width="1.5">
+      <line x1="44" y1="92" x2="34" y2="116"/><line x1="80" y1="92" x2="76" y2="116"/>
+      <line x1="120" y1="92" x2="124" y2="116"/><line x1="156" y1="92" x2="166" y2="116"/>
+    </g>
+    <rect x="130" y="24" width="32" height="36" fill="#FFFDF8" stroke="#E2CDB4" stroke-width="2"/>
+    <line x1="146" y1="24" x2="146" y2="60" stroke="#E2CDB4" stroke-width="2"/>
+    <line x1="130" y1="42" x2="162" y2="42" stroke="#E2CDB4" stroke-width="2"/>
+    <g class="hab-a1"><ellipse cx="88" cy="104" rx="52" ry="7" fill="#F0CDB0"/></g>
+    <g class="hab-a2">
+      <rect x="52" y="60" width="72" height="16" rx="5" fill="#E15E3F"/>
+      <rect x="46" y="72" width="84" height="20" rx="4" fill="#D4612A"/>
+      <line x1="88" y1="74" x2="88" y2="90" stroke="#A04510" stroke-width="1.5"/>
+      <g stroke="#1A1410" stroke-width="3" stroke-linecap="round">
+        <line x1="52" y1="92" x2="52" y2="97"/><line x1="124" y1="92" x2="124" y2="97"/>
+      </g>
+    </g>
+    <g class="hab-a3">
+      <line x1="172" y1="60" x2="172" y2="96" stroke="#1A1410" stroke-width="2"/>
+      <path d="M162 60 h20 l-5 -12 h-10 z" fill="#E9A57A"/>
+      <line x1="166" y1="97" x2="178" y2="97" stroke="#1A1410" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g class="hab-a4">
+      <rect x="66" y="24" width="44" height="26" fill="#FFFFFF" stroke="#1A1410" stroke-width="1.5"/>
+      <path d="M70 46 l11 -12 l8 8 l5 -5 l12 9 z" fill="#E9A57A"/>
+      <circle cx="100" cy="31" r="3" fill="#D4612A"/>
+      <rect x="22" y="80" width="14" height="12" rx="2" fill="#A04510"/>
+      <ellipse cx="25" cy="70" rx="5" ry="10" fill="#1E8E5A" transform="rotate(-18 25 70)"/>
+      <ellipse cx="33" cy="69" rx="5" ry="10" fill="#1E8E5A" transform="rotate(18 33 69)"/>
+      <ellipse cx="29" cy="66" rx="4" ry="11" fill="#2BA36B"/>
+    </g>
+    <g class="hab-sw">
+      <rect x="11" y="12" width="8" height="104" fill="#D4612A" opacity=".16"/>
+      <line x1="19" y1="12" x2="19" y2="116" stroke="#D4612A" stroke-width="2"/>
+      <path d="M19 6 l2 4 l4 1 l-4 1 l-2 4 l-2 -4 l-4 -1 l4 -1 z" fill="#D4612A"/>
+    </g>
+  </svg>`,
+
+  /* Turnia: entra el mensaje, Sofi escribe, contesta y el turno queda en la agenda */
+  turnia: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .tur-b1{ animation:tur-b1 6s ease-out infinite; }
+      .tur-ty{ animation:tur-ty 6s linear infinite; }
+      .tur-b2{ animation:tur-b2 6s ease-out infinite; }
+      .tur-b3{ animation:tur-b3 6s ease-out infinite; }
+      .tur-sl{ animation:tur-sl 6s ease-out infinite; }
+      .tur-ck{ stroke-dasharray:20; animation:tur-ck 6s ease-out infinite; }
+      .tur-fl{ stroke-dasharray:4 5; animation:tur-fl 1.2s linear infinite; }
+      .tur-wv{ transform-box:fill-box; transform-origin:center; animation:tur-wv 1s ease-in-out infinite; }
+      .tur-w2{ animation-delay:.15s; } .tur-w3{ animation-delay:.3s; } .tur-w4{ animation-delay:.45s; } .tur-w5{ animation-delay:.6s; }
+      @keyframes tur-b1{ 0%,3%{ opacity:0; transform:translateY(4px); } 9%,90%{ opacity:1; transform:none; } 96%,100%{ opacity:0; } }
+      @keyframes tur-ty{ 0%,12%{ opacity:0; } 15%,28%{ opacity:1; } 31%,100%{ opacity:0; } }
+      @keyframes tur-b2{ 0%,29%{ opacity:0; transform:translateY(4px); } 34%,90%{ opacity:1; transform:none; } 96%,100%{ opacity:0; } }
+      @keyframes tur-b3{ 0%,37%{ opacity:0; transform:translateY(4px); } 42%,90%{ opacity:1; transform:none; } 96%,100%{ opacity:0; } }
+      @keyframes tur-sl{ 0%,46%{ fill:#F7F0E4; } 51%,90%{ fill:#D4612A; } 96%,100%{ fill:#F7F0E4; } }
+      @keyframes tur-ck{ 0%,51%{ stroke-dashoffset:20; opacity:1; } 58%,90%{ stroke-dashoffset:0; opacity:1; } 96%,100%{ stroke-dashoffset:0; opacity:0; } }
+      @keyframes tur-fl{ to{ stroke-dashoffset:-9; } }
+      @keyframes tur-wv{ 0%,100%{ transform:scaleY(.35); } 50%{ transform:scaleY(1); } }
+      @media(prefers-reduced-motion:reduce){
+        .tur-b1,.tur-b2,.tur-b3,.tur-ck,.tur-fl,.tur-wv{ animation:none; opacity:1; transform:none; stroke-dashoffset:0; }
+        .tur-ty{ animation:none; opacity:0; }
+        .tur-sl{ animation:none; fill:#D4612A; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <rect x="20" y="7" width="62" height="111" rx="9" fill="#1A1410"/>
+    <rect x="24" y="15" width="54" height="95" rx="4" fill="#FFFFFF"/>
+    <rect class="tur-b1" x="28" y="21" width="36" height="12" rx="5" fill="#EAD9C8"/>
+    <g class="tur-ty" fill="#C9B69E">
+      <circle cx="62" cy="44" r="2"/><circle cx="68" cy="44" r="2"/><circle cx="74" cy="44" r="2" opacity=".5"/>
+    </g>
+    <rect class="tur-b2" x="36" y="38" width="38" height="12" rx="5" fill="#D4612A"/>
+    <rect class="tur-b3" x="44" y="54" width="30" height="12" rx="5" fill="#D4612A"/>
+    <g fill="#E9A57A">
+      <rect class="tur-wv" x="35" y="86" width="3" height="14" rx="1.5"/>
+      <rect class="tur-wv tur-w2" x="42" y="83" width="3" height="20" rx="1.5"/>
+      <rect class="tur-wv tur-w3" x="49" y="86" width="3" height="14" rx="1.5"/>
+      <rect class="tur-wv tur-w4" x="56" y="82" width="3" height="22" rx="1.5"/>
+      <rect class="tur-wv tur-w5" x="63" y="86" width="3" height="14" rx="1.5"/>
+    </g>
+    <line class="tur-fl" x1="84" y1="62" x2="98" y2="62" stroke="#E2CDB4" stroke-width="2" stroke-linecap="round"/>
+    <rect x="100" y="14" width="86" height="98" rx="6" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="2"/>
+    <path d="M100 30 V20 a6 6 0 0 1 6 -6 h74 a6 6 0 0 1 6 6 V30 z" fill="#1A1410"/>
+    <g fill="#F7F0E4">
+      <rect x="107" y="37" width="15" height="14" rx="2"/><rect x="146" y="37" width="15" height="14" rx="2"/>
+      <rect x="126" y="55" width="15" height="14" rx="2"/><rect x="165" y="55" width="15" height="14" rx="2"/>
+      <rect x="107" y="73" width="15" height="14" rx="2"/><rect x="165" y="73" width="15" height="14" rx="2"/>
+      <rect x="126" y="91" width="15" height="14" rx="2"/><rect x="146" y="91" width="15" height="14" rx="2"/>
+    </g>
+    <g fill="#EAD9C8">
+      <rect x="126" y="37" width="15" height="14" rx="2"/><rect x="165" y="37" width="15" height="14" rx="2"/>
+      <rect x="107" y="55" width="15" height="14" rx="2"/><rect x="146" y="55" width="15" height="14" rx="2"/>
+      <rect x="126" y="73" width="15" height="14" rx="2"/>
+      <rect x="107" y="91" width="15" height="14" rx="2"/><rect x="165" y="91" width="15" height="14" rx="2"/>
+    </g>
+    <rect class="tur-sl" x="146" y="73" width="15" height="14" rx="2" fill="#F7F0E4"/>
+    <path class="tur-ck" d="M149 80 l3.5 3.5 l6 -7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`,
+
+  /* Maru: entran las busquedas con su match y el CV se adapta a la primera */
+  maru: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .mar-c1{ animation:mar-c1 7s ease-out infinite; }
+      .mar-c2{ animation:mar-c2 7s ease-out infinite; }
+      .mar-c3{ animation:mar-c3 7s ease-out infinite; }
+      @keyframes mar-c1{ 0%,2%{ opacity:0; transform:translateX(14px); } 9%,90%{ opacity:1; transform:none; } 97%,100%{ opacity:0; } }
+      @keyframes mar-c2{ 0%,11%{ opacity:0; transform:translateX(14px); } 18%,90%{ opacity:1; transform:none; } 97%,100%{ opacity:0; } }
+      @keyframes mar-c3{ 0%,20%{ opacity:0; transform:translateX(14px); } 27%,90%{ opacity:1; transform:none; } 97%,100%{ opacity:0; } }
+      .mar-b1,.mar-b2,.mar-b3,.mar-hl{ transform-box:fill-box; transform-origin:0 50%; }
+      .mar-b1{ animation:mar-b1 7s ease-out infinite; }
+      .mar-b2{ animation:mar-b2 7s ease-out infinite; }
+      .mar-b3{ animation:mar-b3 7s ease-out infinite; }
+      .mar-hl{ animation:mar-hl 7s ease-in-out infinite; }
+      @keyframes mar-b1{ 0%,8%{ transform:scaleX(0); } 16%,100%{ transform:scaleX(1); } }
+      @keyframes mar-b2{ 0%,17%{ transform:scaleX(0); } 25%,100%{ transform:scaleX(1); } }
+      @keyframes mar-b3{ 0%,26%{ transform:scaleX(0); } 34%,100%{ transform:scaleX(1); } }
+      @keyframes mar-hl{ 0%,40%{ transform:scaleX(0); opacity:1; } 52%,90%{ transform:scaleX(1); opacity:1; } 97%,100%{ transform:scaleX(1); opacity:0; } }
+      .mar-hl2{ animation-delay:.5s; }
+      @media(prefers-reduced-motion:reduce){
+        .mar-c1,.mar-c2,.mar-c3,.mar-b1,.mar-b2,.mar-b3,.mar-hl{ animation:none; opacity:1; transform:none; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <rect x="16" y="9" width="66" height="107" rx="4" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="2"/>
+    <circle cx="31" cy="25" r="7" fill="#EAD9C8"/>
+    <rect x="43" y="20" width="30" height="5" rx="2" fill="#1A1410"/>
+    <rect x="43" y="28" width="21" height="3.5" rx="1.5" fill="#C9B69E"/>
+    <rect class="mar-hl" x="23" y="49" width="52" height="7" rx="2" fill="#F0CDB0"/>
+    <rect class="mar-hl mar-hl2" x="23" y="79" width="46" height="7" rx="2" fill="#F0CDB0"/>
+    <g fill="#EAD9C8">
+      <rect x="24" y="42" width="30" height="4" rx="1.5" fill="#1A1410"/>
+      <rect x="24" y="51" width="50" height="3" rx="1.5"/><rect x="24" y="58" width="44" height="3" rx="1.5"/>
+      <rect x="24" y="72" width="26" height="4" rx="1.5" fill="#1A1410"/>
+      <rect x="24" y="81" width="44" height="3" rx="1.5"/><rect x="24" y="88" width="48" height="3" rx="1.5"/>
+      <rect x="24" y="101" width="38" height="3" rx="1.5"/><rect x="24" y="108" width="30" height="3" rx="1.5"/>
+    </g>
+    <g class="mar-c1">
+      <rect x="96" y="12" width="90" height="29" rx="5" fill="#FFFFFF" stroke="#D4612A" stroke-width="2"/>
+      <rect x="103" y="19" width="15" height="15" rx="3" fill="#1A1410"/>
+      <rect x="124" y="20" width="36" height="4" rx="1.5" fill="#1A1410"/>
+      <rect x="124" y="29" width="54" height="4" rx="2" fill="#F7F0E4"/>
+      <rect class="mar-b1" x="124" y="29" width="50" height="4" rx="2" fill="#D4612A"/>
+    </g>
+    <g class="mar-c2">
+      <rect x="96" y="48" width="90" height="29" rx="5" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="2"/>
+      <rect x="103" y="55" width="15" height="15" rx="3" fill="#E9A57A"/>
+      <rect x="124" y="56" width="30" height="4" rx="1.5" fill="#1A1410"/>
+      <rect x="124" y="65" width="54" height="4" rx="2" fill="#F7F0E4"/>
+      <rect class="mar-b2" x="124" y="65" width="38" height="4" rx="2" fill="#E9A57A"/>
+    </g>
+    <g class="mar-c3">
+      <rect x="96" y="84" width="90" height="29" rx="5" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="2"/>
+      <rect x="103" y="91" width="15" height="15" rx="3" fill="#C9B69E"/>
+      <rect x="124" y="92" width="40" height="4" rx="1.5" fill="#1A1410"/>
+      <rect x="124" y="101" width="54" height="4" rx="2" fill="#F7F0E4"/>
+      <rect class="mar-b3" x="124" y="101" width="26" height="4" rx="2" fill="#E2CDB4"/>
+    </g>
+  </svg>`,
+
+  /* Encende una huellita: el papel picado se mece, la huella brilla, las velas tiemblan y caen petalos */
+  huellita: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .hue-fg{ transform-box:fill-box; transform-origin:50% 0; animation:hue-fg 3.2s ease-in-out infinite; }
+      .hue-f2{ animation-delay:-.6s; } .hue-f3{ animation-delay:-1.2s; } .hue-f4{ animation-delay:-1.8s; }
+      .hue-f5{ animation-delay:-2.4s; } .hue-f6{ animation-delay:-.3s; }
+      @keyframes hue-fg{ 0%,100%{ transform:rotate(-5deg); } 50%{ transform:rotate(5deg); } }
+      .hue-gl{ transform-box:fill-box; transform-origin:center; animation:hue-gl 3s ease-in-out infinite; }
+      @keyframes hue-gl{ 0%,100%{ transform:scale(.88); opacity:.45; } 50%{ transform:scale(1.06); opacity:.9; } }
+      .hue-fl{ transform-box:fill-box; transform-origin:50% 100%; animation:hue-fl .9s ease-in-out infinite alternate; }
+      .hue-fl2{ animation-duration:1.15s; animation-delay:-.4s; }
+      @keyframes hue-fl{ 0%{ transform:scale(.86,1) rotate(-4deg); } 100%{ transform:scale(1.06,1.14) rotate(4deg); } }
+      .hue-pt{ animation:hue-pt 5s linear infinite; opacity:0; }
+      .hue-p2{ animation-delay:-1s; } .hue-p3{ animation-delay:-2s; } .hue-p4{ animation-delay:-3s; } .hue-p5{ animation-delay:-4s; }
+      @keyframes hue-pt{ 0%{ transform:translate(0,0); opacity:0; } 12%{ opacity:1; } 80%{ opacity:.9; } 100%{ transform:translate(-8px,82px); opacity:0; } }
+      @media(prefers-reduced-motion:reduce){
+        .hue-fg,.hue-gl,.hue-fl{ animation:none; transform:none; opacity:1; }
+        .hue-pt{ animation:none; opacity:0; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <path d="M4 9 Q100 19 196 9" fill="none" stroke="#C9B69E" stroke-width="1.2"/>
+    <g class="hue-fg"><path d="M14 10.9 h22 v16 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 z" fill="#D4612A"/><circle cx="21" cy="17.9" r="1.8" fill="#FFFDF8"/><circle cx="29" cy="17.9" r="1.8" fill="#FFFDF8"/><path d="M22 22.9 h6 l-3 3 z" fill="#FFFDF8"/></g>
+    <g class="hue-fg hue-f2"><path d="M44 12.9 h22 v16 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 z" fill="#E9A57A"/><circle cx="51" cy="19.9" r="1.8" fill="#FFFDF8"/><circle cx="59" cy="19.9" r="1.8" fill="#FFFDF8"/><path d="M52 24.9 h6 l-3 3 z" fill="#FFFDF8"/></g>
+    <g class="hue-fg hue-f3"><path d="M74 13.9 h22 v16 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 z" fill="#E15E3F"/><circle cx="81" cy="20.9" r="1.8" fill="#FFFDF8"/><circle cx="89" cy="20.9" r="1.8" fill="#FFFDF8"/><path d="M82 25.9 h6 l-3 3 z" fill="#FFFDF8"/></g>
+    <g class="hue-fg hue-f4"><path d="M104 13.9 h22 v16 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 z" fill="#B5790A"/><circle cx="111" cy="20.9" r="1.8" fill="#FFFDF8"/><circle cx="119" cy="20.9" r="1.8" fill="#FFFDF8"/><path d="M112 25.9 h6 l-3 3 z" fill="#FFFDF8"/></g>
+    <g class="hue-fg hue-f5"><path d="M134 12.9 h22 v16 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 z" fill="#D4612A"/><circle cx="141" cy="19.9" r="1.8" fill="#FFFDF8"/><circle cx="149" cy="19.9" r="1.8" fill="#FFFDF8"/><path d="M142 24.9 h6 l-3 3 z" fill="#FFFDF8"/></g>
+    <g class="hue-fg hue-f6"><path d="M164 10.9 h22 v16 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 z" fill="#E9A57A"/><circle cx="171" cy="17.9" r="1.8" fill="#FFFDF8"/><circle cx="179" cy="17.9" r="1.8" fill="#FFFDF8"/><path d="M172 22.9 h6 l-3 3 z" fill="#FFFDF8"/></g>
+    <circle class="hue-pt" cx="34" cy="30" r="2.3" fill="#E9A57A"/>
+    <circle class="hue-pt hue-p2" cx="70" cy="28" r="2" fill="#D4612A"/>
+    <circle class="hue-pt hue-p3" cx="128" cy="30" r="2.3" fill="#E9A57A"/>
+    <circle class="hue-pt hue-p4" cx="162" cy="28" r="2" fill="#D4612A"/>
+    <circle class="hue-pt hue-p5" cx="100" cy="27" r="2" fill="#E9A57A"/>
+    <circle class="hue-gl" cx="100" cy="74" r="31" fill="#F0CDB0"/>
+    <g fill="#D4612A">
+      <ellipse cx="100" cy="83" rx="14" ry="11.5"/>
+      <ellipse cx="83" cy="67" rx="5.2" ry="6.8" transform="rotate(-22 83 67)"/>
+      <ellipse cx="94" cy="59" rx="5.2" ry="7"/>
+      <ellipse cx="106" cy="59" rx="5.2" ry="7"/>
+      <ellipse cx="117" cy="67" rx="5.2" ry="6.8" transform="rotate(22 117 67)"/>
+    </g>
+    <rect x="22" y="112" width="156" height="4" rx="2" fill="#EAD9C8"/>
+    <g>
+      <rect x="44" y="90" width="12" height="22" rx="2" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="1.5"/>
+      <line x1="50" y1="90" x2="50" y2="86" stroke="#1A1410" stroke-width="1.2"/>
+      <path class="hue-fl" d="M50 73 C 55 80, 54 86, 50 86 C 46 86, 45 80, 50 73 z" fill="#E9A57A"/>
+      <rect x="144" y="90" width="12" height="22" rx="2" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="1.5"/>
+      <line x1="150" y1="90" x2="150" y2="86" stroke="#1A1410" stroke-width="1.2"/>
+      <path class="hue-fl hue-fl2" d="M150 73 C 155 80, 154 86, 150 86 C 146 86, 145 80, 150 73 z" fill="#E9A57A"/>
+    </g>
+    <g>
+      <circle cx="72" cy="108" r="5" fill="#E9A57A"/><circle cx="72" cy="108" r="2" fill="#B5790A"/>
+      <circle cx="82" cy="110" r="4" fill="#D4612A"/>
+      <circle cx="128" cy="108" r="5" fill="#E9A57A"/><circle cx="128" cy="108" r="2" fill="#B5790A"/>
+      <circle cx="118" cy="110" r="4" fill="#D4612A"/>
+    </g>
   </svg>`
+
 };
 
 /* ═══════════════════════════════════════════════════════════════
@@ -979,6 +1226,8 @@ const ART = {
      costo:   string    opcional — los tokens valuados a precio de lista de
                         la API. Se muestra como "Equivalente en API": es una
                         valuacion, no lo que se pago.
+     metodo:  string    opcional — como se estimaron los tokens, si no es
+                        por horas de sesion (va en la nota de la "i")
      nota:    string    opcional — aclaracion al pie (origen, creditos)
      prompts: string    opcional — solo si se hizo en uno o dos prompts
      link:    string    opcional
@@ -986,7 +1235,107 @@ const ART = {
      imagen:  '/assets/x.webp'        opcional — si esta, reemplaza al arte
    }
    ═══════════════════════════════════════════════════════════════ */
+/* Como se estiman los tokens de los proyectos de octubre y noviembre (ver
+   CLAUDE.md): commits de main por lo que consumio cada commit de GTA XI, el
+   unico proyecto de la misma epoca con el uso registrado. */
+const METODO_COMMITS = 'Los commits salen de git. El consumo por commit, de GTA XI: ' +
+  'es el único proyecto de la misma época, con las mismas herramientas, que tiene ' +
+  'el uso registrado (1.903 M de tokens y US$ 627 en 195 commits, unos 9,8 M por commit).';
+
 const PROYECTOS = [
+  {
+    titulo: 'Habita IA',
+    modelos: [{ n:'Opus 5.5', p:90 }, { n:'Sonnet 5.5', p:5 }, { n:'Haiku 5.5', p:5 }],
+    tech: ['Edición de imágenes con IA', 'Video generativo', 'Supabase'],
+    ritmo: '488 commits en 38 días activos',
+    tokens: '~4.800 M',
+    costo: '~US$ 1.600',
+    metodo: METODO_COMMITS,
+    pitch: 'Amoblás con IA las fotos de la casa que vendés.',
+    art: 'habita',
+    lead: 'Virtual staging para inmobiliarias: subís las fotos de una propiedad, o pegás el link de la publicación, y la IA la amuebla, la vacía o la convierte en video, lista para mandar por WhatsApp.',
+    items: [
+      { n: 'Una foto, muchas versiones', d: 'Ocho ambientes y diez estilos para amoblar, redecorar o vaciar sin tocar paredes, ventanas ni aberturas. Comparador antes y después, y descarga lista para publicar.' },
+      { n: 'Demos que se mandan por WhatsApp', d: 'Para cada inmobiliaria se arma una ficha con sus propias fotos ambientadas y un link único. El comprador recorre la propiedad y cambia el estilo de cada ambiente.' },
+      { n: 'Fotos que se mueven', d: 'Las fotos se convierten en recorridos y en videos verticales u horizontales, con música y la marca de la inmobiliaria.' },
+      { n: 'Y atrás, la máquina comercial', bullets: [
+        'Un panel donde cada inmobiliaria carga sus propiedades y publica su catálogo.',
+        'Créditos por foto y cobros con Mercado Pago.',
+        'Una cola de seguimiento que dice a quién escribirle hoy y qué mandarle, según lo que hizo con su demo.'
+      ]}
+    ],
+    nota: 'Hecho junto con Facundo Gregorini. Los commits, los tokens y el equivalente en API son del proyecto entero, no solo de la parte de Axel.',
+    link: 'https://www.habitaia.app/'
+  },
+  {
+    titulo: 'TurnIA Salud',
+    modelos: [{ n:'Opus 5.5', p:60 }, { n:'GPT (Codex)', p:40 }],
+    tech: ['Agentes de voz', 'WhatsApp', 'ElevenLabs'],
+    ritmo: '369 commits en 33 días activos',
+    tokens: '~3.600 M',
+    costo: '~US$ 1.200',
+    metodo: METODO_COMMITS,
+    pitch: 'Una IA atiende el teléfono del dentista y da turnos.',
+    art: 'turnia',
+    lead: 'Sofi, una recepcionista de IA que atiende el WhatsApp y el teléfono del consultorio las 24 horas: da turnos sobre la agenda real, los confirma, los mueve y les escribe a los pacientes para llenar los huecos. Ya atiende pacientes de verdad.',
+    items: [
+      { n: 'Habla como alguien de recepción', d: 'Por WhatsApp contesta en mensajes cortos, con el «escribiendo…» entre uno y otro, y entiende audios. Por teléfono es una voz que atiende, pregunta y agenda.' },
+      { n: 'Agenda en el sistema del consultorio', d: 'Se conecta con Smile Connect, el software de muchos odontólogos: lee los horarios libres, reserva y deja en la nota del turno la obra social, el plan y la ficha de salud.' },
+      { n: 'Y sale a buscar pacientes', bullets: [
+        'Lista de espera: si alguien cancela, le ofrece el lugar al siguiente.',
+        'Recordatorios, ausentes, controles atrasados y pacientes que hace mucho que no vienen.',
+        'Un panel con las charlas, los resúmenes y las tareas para el equipo.'
+      ]},
+      { n: 'Cada dentista recibe su demo', d: 'Para conseguir clientes, cada consultorio recibe un link con su propia Sofi, armada con los datos de su web, para probarla por WhatsApp o en una llamada.' }
+    ],
+    link: 'https://turniasalud.app/'
+  },
+  {
+    titulo: 'Maru Coach',
+    modelos: [{ n:'Opus 5.5', p:85 }, { n:'GPT (Codex)', p:15 }],
+    tech: ['LLM con salida estructurada', 'Extensión de Chrome', 'Voz'],
+    ritmo: '274 commits en 19 días activos',
+    tokens: '~2.700 M',
+    costo: '~US$ 900',
+    metodo: METODO_COMMITS,
+    pitch: 'Te busca trabajo y adapta tu CV a cada aviso.',
+    art: 'maru',
+    lead: 'Coach de búsqueda laboral: encuentra avisos reales donde podés trabajar desde Argentina, te dice por qué encajás y te arma el CV, la carta y la práctica de entrevista para cada uno.',
+    items: [
+      { n: 'Encontrá tu trabajo', d: 'Subís tu CV, contás qué querés hacer y en qué condiciones, y Maru te ordena búsquedas reales con los motivos, las brechas y lo que falta confirmar.' },
+      { n: 'Todo a medida del aviso', bullets: [
+        'CV optimizado para los filtros automáticos, con 24 plantillas de una columna.',
+        'Carta de presentación, asunto del mail y mensaje corto para LinkedIn.',
+        'Video de presentación con teleprompter y devolución de cada toma: ritmo, muletillas, luz y mirada.',
+        'Entrevista simulada por voz, con informe y una respuesta más fuerte para cada pregunta.'
+      ]},
+      { n: 'Una extensión de Chrome', d: 'Cargás el CV una vez y en cualquier formulario de postulación un clic completa los campos. Vos revisás y mandás.' }
+    ],
+    nota: 'Hecho junto con Facundo Gregorini. Los commits, los tokens y el equivalente en API son del proyecto entero, no solo de la parte de Axel.',
+    link: 'https://www.marucoach.com/'
+  },
+  {
+    titulo: 'Encendé una huellita',
+    modelos: [{ n:'Opus 5.5', p:100 }],
+    tech: ['Three.js', 'WebGL', 'Animación procedural'],
+    ritmo: '92 commits en 6 días',
+    tokens: '~900 M',
+    costo: '~US$ 300',
+    metodo: METODO_COMMITS,
+    pitch: 'Un jardín en 3D para recordar a tu mascota.',
+    art: 'huellita',
+    lead: 'Un jardín memorial en 3D, con estética de Día de Muertos, para encenderle una vela a la mascota que se fue. En el centro está Luca, el perro de Axel.',
+    items: [
+      { n: 'Se llega caminando', d: 'Arrancás del otro lado del río, cruzás el Puente del Arcoíris y entrás por un arco de cempasúchil. Adentro hay un muro de ventanitas, una por mascota, y una ofrenda en el medio.' },
+      { n: 'Los espíritus juegan', d: 'Cada mascota tiene su espíritu de luz: corre, se sienta, persigue la pelota que le tirás y sale a pasear con vos. También ves a los otros visitantes que están en el jardín en ese momento.' },
+      { n: 'Todo sale del código', bullets: [
+        'Ni un modelo 3D ni una textura bajada: el papel picado, las flores, las calaveritas y los 36 regalitos se arman con geometría.',
+        'La música y los sonidos se sintetizan en el navegador.',
+        'Un ascensor sube 99 pisos, hasta el cielo.'
+      ]}
+    ],
+    link: 'https://encende-una-huellita.vercel.app/'
+  },
   {
     titulo: 'GTA XI · Conurbano',
     modelos: [{ n:'Opus 5.5' }, { n:'Haiku 4.5' }, { n:'GPT-6.1-Sol' }, { n:'GPT-5.6-Terra' }, { n:'GPT-6-Astra' }],
@@ -996,7 +1345,7 @@ const PROYECTOS = [
     ritmo: '195 commits en 6 días activos',
     tokens: '1.902,9 M',
     costo: 'US$ 627,29',
-    pitch: 'El GTA VI pero versión conurbano bonaerense.',
+    pitch: 'El GTA VI pero versión conurbano bonae\u00ADrense.',
     art: 'gta',
     lead: 'Juego de mundo abierto en el navegador, alrededor de la estación Temperley. Nada de motor ni assets comprados: las casas, los trenes y la gente se generan por código.',
     items: [
@@ -1100,7 +1449,7 @@ const PROYECTOS = [
     tokens: '~11 M',
     prompts: '1',
     familia: 'Universo Loro',
-    pitch: 'Jugás moviendo el cuerpo: la cámara te lee los movimientos.',
+    pitch: 'Jugás moviendo el cuerpo: la cámara te lee los movi\u00ADmientos.',
     art: 'fitness',
     lead: 'Runner en primera persona: la carrera avanza sola y vos seguís al guacamayo por el templo de las alas moviendo el cuerpo.',
     items: [
@@ -1226,8 +1575,9 @@ function fichaTecnica(p){
     ? '<div class="bench" id="bench" role="note" hidden>' +
         (p.fuenteUso ? '<span><span class="bl">Fuente del registro</span>' + esc(p.fuenteUso) + '</span>' :
         '<span><span class="bl">Cómo se estima</span>' +
+        (p.metodo ? esc(p.metodo) :
         'Las horas de trabajo salen de los timestamps de git. La tasa de consumo, ' +
-        'del panel de uso de Claude Code.</span>' +
+        'del panel de uso de Claude Code.') + '</span>' +
         '<span><span class="bl">Para comparar</span>' +
         'El caso público más citado de 2026: un desarrollador midió ' +
         '<b>10.000 M de tokens en 8 meses</b> — US$ 15.000 a precio de API, ' +

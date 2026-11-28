@@ -31,13 +31,14 @@ a13i-lab/
 logo A13I_LAB
 título + bajada   |   meme        ← dos columnas en desktop, apiladas en mobile
 [ 01 ] [ 02 ] [ 03 ] [ 04 ]
-[ 05 ] [ 06 ] [ 07 ] [ 08 ]             ← grilla portfolio (hoy son 8)
+[ 01 ] … [ 06 ]
+[ 07 ] … [ 12 ]                         ← grilla portfolio (hoy son 12)
 madre de Dexter + nota del Mom Test     ← al pie, explica la regla del pitch
 ```
 
 Cada ficha es **arte + una sola frase**. Nada más: ni número, ni etiqueta, ni "ver el detalle" — repetidos seis veces no agregaban información. La única pista de que se abre es un `+` que aparece al pasar por encima (`.plus`, oculto en mobile).
 
-La grilla lleva **columnas explícitas, no `auto-fit`**: `repeat(6, …)`, que con 8 fichas da 6+2.
+La grilla lleva **columnas explícitas, no `auto-fit`**: `repeat(6, …)`, que con 12 fichas da 6+6 (con 8 daba 6+2).
 
 ⚠️ **El número de columnas es contraintuitivo y hay que elegirlo midiendo, no a ojo.** Más columnas hacen las fichas más angostas y, como el arte es 16:10, también más bajas — así el `fit()` no tiene que bajar tanto y **la letra sale más grande**. Pero el renglón se acorta y el pitch se parte en más líneas. Medido a 1440×900 con 8 fichas:
 
@@ -49,7 +50,9 @@ La grilla lleva **columnas explícitas, no `auto-fit`**: `repeat(6, …)`, que c
 | 7 (7+1) | 14,4px | 158px | 5 | |
 | 8 (una fila) | 16,3px | 136px | 7 | **el texto desborda** |
 
-**El 6+2 deja un hueco en la última fila, y es a propósito:** repartir parejo en 4+4 cuesta 1,5px de letra, y eso se nota más que el hueco. Si cambia la cantidad de proyectos, **repetir esta medición** — no copiar el 6.
+**Con 12 fichas (28-11-2026) el 6 se mantiene y ya no deja hueco: 6+6.** Medido de nuevo, el desktop queda igual (14,9px, 4 líneas) y la laptop baja de 12,6 a 12,2px. La tabla de abajo es la medición con 8, se deja por el razonamiento.
+
+**Con 8 fichas el 6+2 dejaba un hueco en la última fila, y era a propósito:** repartir parejo en 4+4 cuesta 1,5px de letra, y eso se nota más que el hueco. Si cambia la cantidad de proyectos, **repetir esta medición** — no copiar el 6.
 
 ### Breakpoints
 
@@ -59,7 +62,7 @@ La ficha **nunca** se convierte en una fila horizontal con un thumbnail al costa
 |---|---|---|
 | > 820px | 6 fijas (6+2) | el meme a la derecha del título |
 | 560–820px | 4 | el meme se achica y sube al lado del título; el `+` queda fijo y tenue, porque en touch no hay hover |
-| < 560px | 3 | con 8 fichas, 2 columnas daban 4 filas y el fit bajaba a 0,47 — el pitch quedaba en 5px |
+| < 560px | 4 | con 12 fichas, 3 columnas eran 4 filas y el fit bajaba a 0,75 en un iPhone SE (pitch de 8,2px); con 4 son 3 filas y queda en 9,7px. Con 8 fichas eran 3 columnas, porque 2 daban 4 filas y el pitch quedaba en 5px. A ~80px de ancho, "bonaerense" y "movimientos" no entran en un renglón: llevan un guion opcional (`\u00AD`) en el `pitch`. `hyphens:auto` se probó y cortaba media grilla |
 | < 400px o alto < 700px | 2 | el h1 se achica más que el resto: es el bloque más caro y, si paga él, el texto de las fichas queda legible |
 | landscape, alto < 540px | 6 en una fila | se oculta el meme; con 390px de alto no entran dos filas |
 
@@ -93,7 +96,7 @@ Dos escalas, las dos manejadas por JS, las dos con búsqueda binaria:
 
 Las dos se recalculan en `resize`. El `font-size` base ya es responsive por su cuenta (`clamp(10.5px, min(3.1vw, 1.78vh), 17px)`); `--s` es el ajuste fino encima de eso.
 
-**Consecuencia práctica:** cuantos más proyectos se sumen, más se achica todo. Con 8 fichas el estado medido es: wide 0,99 · desktop 0,89 · laptop 0,88 · tablet 1,00 · iPhone 1,00 · iPhone SE 0,87 · landscape 0,99, sin scroll ni recorte en ninguno. **En teléfonos la letra ya está en su máximo físico:** subir el `clamp()` de la base no sirve porque `fit()` lo compensa bajando `--s` y el producto queda igual. El único margen ahí sería menos contenido por ficha. **Al sumar el noveno hay que repetir esa barrida**, revisar el número de columnas (ver arriba) y, si hace falta, acortar los `pitch`.
+**Consecuencia práctica:** cuantos más proyectos se sumen, más se achica todo. **Con 12 fichas (28-11-2026), `--s` y pitch:** wide 1,00 (17,3px) · desktop 0,91 (14,9px) · laptop 0,88 (12,2px) · tablet 1,00 (15,8px) · iPhone 1,00 (11,2px) · iPhone SE 0,90 (9,7px) · landscape 1,00 (8,4px), sin scroll ni recorte en ninguno. El detalle abierto de las fichas nuevas baja `--so` a 0,81–0,91 en desktop y 0,74–0,85 en iPhone, sin scroll. Con 8 fichas el estado medido era: wide 0,99 · desktop 0,89 · laptop 0,88 · tablet 1,00 · iPhone 1,00 · iPhone SE 0,87 · landscape 0,99, sin scroll ni recorte en ninguno. **En teléfonos la letra ya está en su máximo físico:** subir el `clamp()` de la base no sirve porque `fit()` lo compensa bajando `--s` y el producto queda igual. El único margen ahí sería menos contenido por ficha. **Al sumar el decimotercero hay que repetir esa barrida**, revisar el número de columnas (ver arriba) y, si hace falta, acortar los `pitch`.
 
 ## ➕ Cómo agregar un proyecto
 
@@ -148,7 +151,13 @@ El objeto `ART` tiene un SVG por proyecto, dibujado a mano en la paleta del siti
 | `eday` | radar chart + heatmap del fact checking | el radar se deforma con el pitch y el heatmap se va pintando bloque a bloque |
 | `astra` | bloques de transformers | la atención corre entre los dos stacks y los bloques laten |
 | `gta` | grilla de calles, la ruta, el tren del Roca y las estrellas de búsqueda | el auto recorre la ruta con `offset-path`, el tren cruza, los faroles laten y las estrellas se prenden de a una |
-| `fighter` | las dos barras de vida y los dos peleadores | el brazo tira la piña, el rival acusa el golpe, estalla la estrella de impacto y la barra de vida baja de golpe | Todos usan `viewBox="0 0 200 125"` (16:10, igual que `.art`) y `preserveAspectRatio="xMidYMid meet"`: así llenan exacto la ficha en desktop y se ven enteros, sin recorte, en el thumbnail cuadrado de mobile. El fondo de `.art` y `.ov-art` es plano `#FFFDF8` para que el encuadre nunca se note.
+| `fighter` | las dos barras de vida y los dos peleadores | el brazo tira la piña, el rival acusa el golpe, estalla la estrella de impacto y la barra de vida baja de golpe |
+| `habita` | un ambiente vacío, con ventana y piso | una línea de luz barre el ambiente y atrás van apareciendo la alfombra, el sillón, la lámpara, el cuadro y la planta |
+| `turnia` | un celular con un chat y una agenda | entra el mensaje del paciente, Sofi escribe y contesta, la onda de voz late y un turno libre de la agenda se pinta con su tilde |
+| `maru` | un CV y tres búsquedas | las búsquedas entran de a una con su barra de match y en el CV se resaltan los renglones que se adaptan |
+| `huellita` | papel picado, la huella, dos velas y cempasúchil | el papel picado se mece, la huella brilla, las llamas tiemblan y caen pétalos |
+
+ Todos usan `viewBox="0 0 200 125"` (16:10, igual que `.art`) y `preserveAspectRatio="xMidYMid meet"`: así llenan exacto la ficha en desktop y se ven enteros, sin recorte, en el thumbnail cuadrado de mobile. El fondo de `.art` y `.ov-art` es plano `#FFFDF8` para que el encuadre nunca se note.
 
 **Para poner una captura real** en lugar del SVG: dejar el archivo en `assets/` y agregarle `imagen: '/assets/loquesea.webp'` al proyecto. El SVG queda como fallback si algún día se saca la imagen.
 
@@ -322,6 +331,32 @@ El `0,28` es el único parámetro que no se mide: qué fracción del techo del p
 
 ⚠️ **La salvedad más importante:** los límites de plan de hoy no son necesariamente los de julio, y Claude Code de hoy quema más que las herramientas de entonces (contextos de 150 k+). Esto es *lo que ese trabajo costaría hoy*, no necesariamente lo que Axel quemó en julio. Loro Run y Arquitectura Transformer además se hicieron con GPT-6-Astra, así que ahí la tasa es una extrapolación entre herramientas — por eso no llevan dólar.
 
+### Los cuatro de octubre y noviembre: tokens por commit, no por hora (28-11-2026)
+
+Habita IA, TurnIA Salud, Maru Coach y Encendé una huellita **no usan la fórmula de horas**. Ya no se trabaja con una sesión por vez: hay varias sesiones de Claude Code y de Codex en paralelo, en ramas distintas, y las horas de reloj que salen de git cuentan una sola. GTA XI lo muestra: con el uso **registrado** dio 1.903 M en 195 commits, unas cinco veces lo que daba la fórmula de horas.
+
+Por eso estos cuatro se estiman con **el consumo por commit de GTA XI**, el único proyecto de la misma época, con los mismos modelos y herramientas, que tiene el uso registrado:
+
+```
+tokens   = commits de main × 9,76 M      (1.902,9 M / 195)
+dólares  = commits de main × US$ 3,22    (US$ 627,29 / 195)
+```
+
+| Producto | Commits en main | Días activos | Tokens | Equivalente |
+|---|---|---|---|---|
+| Habita IA | 488 | 38 | ~4.800 M | ~US$ 1.600 |
+| TurnIA Salud | 369 | 33 | ~3.600 M | ~US$ 1.200 |
+| Maru Coach | 274 | 19 | ~2.700 M | ~US$ 900 |
+| Encendé una huellita | 92 | 6 | ~900 M | ~US$ 300 |
+
+- **Los commits son los de `origin/main`, sin merges ni bots** (`maru-match-bot`, `qa-bot`, Vercel). No se cuentan todas las ramas: cada PR se mergea con squash y el mismo trabajo aparecería dos veces (en `amoblaia` serían 873 en vez de 488).
+- **Los días activos** son los días con commits en main, en hora de Argentina.
+- **Contraste:** los cuatro suman ~12.000 M en las 6,5 semanas que van del 13/10 al 28/11, unos 1.800 M por semana. La semana del GTA registró 1.903 M en 5 días. Cierra: es el mismo ritmo, repartido entre cuatro proyectos.
+- **El equivalente ya mezcla Claude y Codex**, porque el de GTA también los mezclaba. Por eso Turnia, con ~40% de Codex, lleva dólar igual.
+- **Cada ficha lo explica en la `i`:** el campo `metodo` reemplaza el texto de «Cómo se estima» (la constante `METODO_COMMITS` en `index.html`).
+- **El reparto de modelos sale de los repos, no de la memoria de Axel:** los `Co-Authored-By` de los commits (casi todo Opus 5.5) y las ramas `codex/` contra las `claude/` (en `turniasalud` hay 61 contra 36). Los nombres de los modelos de Codex no quedan en git: la ficha dice «GPT (Codex)».
+- ⚠️ **Habita y Maru son proyectos con Facundo Gregorini.** En `amoblaia` buena parte de los commits son suyos y `maru` es un repo de él (`facundogregorini-lab`). Los números son del proyecto entero y la `nota` de cada ficha lo dice.
+
 ## 💵 De dónde sale el costo en dólares
 
 `costo` son los tokens estimados valuados a **precio de lista de la API de Anthropic**. No es lo que Axel pagó: trabajó con suscripciones, que son un abono fijo y no cobran por token. Por eso la etiqueta en la página es **"Equivalente en API"** y no "Costo": es una valuación, no un gasto, y la palabra elegida no arrastra la implicación de haberlo pagado.
@@ -376,6 +411,10 @@ Las de los cuatro productos del Universo Loro están escritas leyendo el código
 | Dashboard eCommerce Day 2026 | `axellaban/eday-argentina-2026-eCommerce-StartUp-Competition` | eday-2026-argentina-demo-day.vercel.app |
 | GTA XI · Conurbano | `axellaban/GTA`, **rama `conurbano`** (no `main`) | gta-6-conurba.vercel.app |
 | Almost Real Street Fighter | `axellaban/almost-real-street-fighter` (fork) | almost-real-street-fighter.vercel.app |
+| Habita IA | `axellaban/amoblaia` | www.habitaia.app |
+| TurnIA Salud | `axellaban/turniasalud` | turniasalud.app |
+| Maru Coach | `facundogregorini-lab/maru` | www.marucoach.com |
+| Encendé una huellita | `axellaban/Encende-una-huellita` | encende-una-huellita.vercel.app |
 
 `axellaban/universo-loro` es la página índice que los agrupa. Copiloto y Simulacro son **dos productos distintos** del mismo repo, no dos nombres de lo mismo.
 
