@@ -4,6 +4,8 @@ Landing del laboratorio de Axel Laban: experimentos, MVP funcionales y productos
 
 Una sola página estática (`index.html`), sin build ni dependencias de compilación. Deploy en Vercel.
 
+Sale en inglés; el toggle `EN / ES` de arriba a la derecha la pasa a español.
+
 **Premisa:** entra todo en una pantalla, sin scroll. El detalle de cada proyecto está plegado y se abre al tocar la ficha.
 
 ## Correrlo local
@@ -19,16 +21,14 @@ Todo sale del array `PROYECTOS`, en el `<script>` al final de `index.html`. Se a
 
 ```js
 {
-  titulo:  'Universo Loro',
-  tagline: 'La línea que se ve con la ficha cerrada.',
-  lead:    'Primera línea del detalle.',    // opcional
-  items: [                                   // opcional
-    { n: 'Sub-producto', d: 'Qué es, en una línea.' },
-    { n: 'Otra versión', bullets: ['Detalle uno.', 'Detalle dos.'] }
+  titulo: 'Universo Loro',                                     // igual en los dos idiomas
+  pitch:  { en: 'The one line you see.', es: 'La única línea que se ve con la ficha cerrada.' },
+  lead:   { en: '…', es: '…' },                                // opcional
+  items: [                                                     // opcional
+    { n: { en: '…', es: '…' }, d: { en: '…', es: '…' } }
   ],
-  link:   'https://…',                       // opcional
-  art:    'loro',                            // arte generado (objeto ART)
-  imagen: '/assets/loro.webp'                // opcional: captura real en vez del arte
+  link:   'https://…',                                         // opcional
+  art:    'loro'                                               // arte generado (objeto ART)
 }
 ```
 

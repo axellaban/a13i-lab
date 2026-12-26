@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,25 +9,26 @@
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
 <link rel="canonical" href="https://a13i-lab.vercel.app/">
 
-<title>A13I Lab — Laboratorio impulsado por la curiosidad</title>
-<meta name="description" content="Experimentos, MVP funcionales y productos digitales. Todo vibecoding con cabeza, para aprender y divertirse.">
-<meta property="og:title" content="A13I Lab — Laboratorio impulsado por la curiosidad">
-<meta property="og:description" content="Experimentos, MVP funcionales y productos digitales. Todo vibecoding con cabeza, para aprender y divertirse.">
+<title>A13I Lab — A lab powered by curiosity</title>
+<meta name="description" content="Experiments, working MVPs and digital products. All vibe coding with a brain, to learn and have fun.">
+<meta property="og:title" content="A13I Lab — A lab powered by curiosity">
+<meta property="og:description" content="Experiments, working MVPs and digital products. All vibe coding with a brain, to learn and have fun.">
 <meta property="og:url" content="https://a13i-lab.vercel.app/">
 <meta property="og:site_name" content="A13I Lab">
-<meta property="og:locale" content="es_AR">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_AR">
 <!-- og:image tiene que ser ABSOLUTA: los scrapers de WhatsApp y Facebook no
      resuelven rutas relativas y la preview sale sin imagen. Si cambia el
      dominio, hay que tocar esta URL, la de twitter:image, og:url y el canonical. -->
-<meta property="og:image" content="https://a13i-lab.vercel.app/assets/og-lab.jpg">
+<meta property="og:image" content="https://a13i-lab.vercel.app/assets/og-lab-en.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="A13I Lab — un matraz explotando entre tubos de ensayo, sobre fondo crema">
+<meta property="og:image:alt" content="A13I Lab — a flask exploding between two test tubes, on a cream background">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://a13i-lab.vercel.app/assets/og-lab.jpg">
-<meta name="twitter:title" content="A13I Lab — Laboratorio impulsado por la curiosidad">
-<meta name="twitter:description" content="Experimentos, MVP funcionales y productos digitales. Todo vibecoding con cabeza, para aprender y divertirse.">
+<meta name="twitter:image" content="https://a13i-lab.vercel.app/assets/og-lab-en.jpg">
+<meta name="twitter:title" content="A13I Lab — A lab powered by curiosity">
+<meta name="twitter:description" content="Experiments, working MVPs and digital products. All vibe coding with a brain, to learn and have fun.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,7 +101,7 @@
     padding:1.9em clamp(20px,4vw,48px) 1.9em;
     display:flex; align-items:center;
   }
-  .inner{ width:100%; max-width:min(1180px, 95vw); margin:0 auto; }
+  .inner{ position:relative; width:100%; max-width:min(1180px, 95vw); margin:0 auto; }
 
   /* ── ENCABEZADO ──────────────────────────────────────────────── */
   .logo{
@@ -110,6 +111,23 @@
   }
   .logo .o{ color:#D44B2A; }
   .logo .it{ font-style:italic; font-size:.92em; }
+
+  /* ── IDIOMA ──────────────────────────────────────────────────────
+     A la altura del logo y fuera del flujo: no le saca alto al fit().
+     El ::after le da un area tactil de 44px sin agrandar el dibujo. */
+  .lang{
+    position:absolute; top:.1em; right:0; z-index:3;
+    font-family:var(--mono); font-size:max(.74em, 10px); font-weight:600;
+    letter-spacing:.08em; line-height:1.6; color:var(--faint);
+  }
+  .lang::after{
+    content:''; position:absolute; top:50%; right:-.6em;
+    width:calc(100% + 1.2em); min-width:44px; height:44px; transform:translateY(-50%);
+  }
+  .lang i{ font-style:normal; opacity:.45; margin:0 .3em; }
+  .lang span{ transition:color .18s; }
+  .lang:hover span{ color:var(--accent); }
+  html[lang="en"] .lang [data-l="en"], html[lang="es-AR"] .lang [data-l="es"]{ color:var(--text); }
 
   .head{
     display:grid; grid-template-columns:minmax(0,1fr) minmax(0,14.5em);
@@ -502,17 +520,20 @@
   <div class="inner">
 
     <span class="logo">A<span class="o">13</span>I<span class="o">_</span><span class="it">LAB</span></span>
+    <button class="lang" id="lang" type="button" aria-label="Ver en español"><span data-l="en">EN</span><i>/</i><span data-l="es">ES</span></button>
 
     <div class="head">
         <div class="head-text">
-          <h1>Mi sueño era ser <span data-hl="underline" data-hl-color="#D4612A">científico loco</span> y tener un <span data-hl="highlight" data-hl-color="rgba(225,94,63,0.22)">laboratorio como el de Dexter</span>.</h1>
-          <p class="sub">Hoy gracias a la IA voy plasmando casi toda mi curiosidad en <span class="nw">experimentos&nbsp;🔬🧫</span></p>
+          <!-- El HTML va en ingles, que es el idioma por defecto. La version en
+               español de estos textos esta en ESTATICOS_ES, en el script. -->
+          <h1 id="h1">I dreamed of being a <span data-hl="underline" data-hl-color="#D4612A">mad scientist</span> with a <span data-hl="highlight" data-hl-color="rgba(225,94,63,0.22)">lab like Dexter’s</span>.</h1>
+          <p class="sub" id="sub">Now, thanks to AI, I’m turning almost all my curiosity into <span class="nw">experiments&nbsp;🔬🧫</span></p>
         </div>
 
         <!-- El gif sale de MEME_SRC, abajo en el script. Si no carga, cae solo
              en el dibujo de matraces y la pagina no se ve rota. -->
         <figure class="meme" id="meme">
-          <img src="/assets/exploding-chemicals-dexter.gif" alt="El laboratorio de Dexter" id="memeImg">
+          <img src="/assets/exploding-chemicals-dexter.gif" alt="Dexter’s Laboratory" id="memeImg">
           <svg class="meme-fb" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <style>
               .bub{ animation:bub 2.6s ease-in-out infinite; }
@@ -548,10 +569,10 @@
 
     <aside class="momtest">
       <img src="/assets/mom.png" alt="" aria-hidden="true">
-      <p>
+      <p id="mom">
         <span class="lbl">Mom Test</span>
-        Si le contás a tu mamá en <span class="nw">8-10 palabras</span> y entiende
-        <span class="nw">¡pasó el test!</span> <span class="nw">Nada de buzzwords&nbsp;👩‍🔬</span>
+        If you explain it to your mom in <span class="nw">8-10 words</span> and she gets it,
+        <span class="nw">it passes!</span> <span class="nw">No buzzwords&nbsp;👩‍🔬</span>
       </p>
     </aside>
 
@@ -1210,6 +1231,10 @@ const ART = {
    PROYECTOS — unica fuente de verdad del listado.
    Para agregar uno, suma un objeto a este array.
 
+   Todo texto puede ser un string (igual en los dos idiomas: nombres
+   propios, tecnologias) o un par { en:'…', es:'…' }. Un campo sin par
+   sale igual en ingles y en español: no lo dejes solo en español.
+
    {
      titulo:  string    obligatorio — el nombre, se ve solo en el detalle
      pitch:   string    obligatorio — LA linea de la ficha: 8 a 10 palabras
@@ -1222,8 +1247,9 @@ const ART = {
                         salen de git; los commits tambien, salvo en Copiloto
                         y Simulacro, que comparten repo y van prorrateados
                         (el reparto esta en CLAUDE.md)
-     tokens:  string    opcional — estimacion, la pagina la marca como tal
-     costo:   string    opcional — los tokens valuados a precio de lista de
+     tokens:  number    opcional — en millones. Estimacion, la pagina la
+                        marca con ~ (salvo con usoRegistrado: true)
+     costo:   number    opcional — en dolares: los tokens valuados a precio de lista de
                         la API. Se muestra como "Equivalente en API": es una
                         valuacion, no lo que se pago.
      metodo:  string    opcional — como se estimaron los tokens, si no es
@@ -1238,100 +1264,104 @@ const ART = {
 /* Como se estiman los tokens de los proyectos de octubre y noviembre (ver
    CLAUDE.md): commits de main por lo que consumio cada commit de GTA XI, el
    unico proyecto de la misma epoca con el uso registrado. */
-const METODO_COMMITS = 'Los commits salen de git. El consumo por commit, de GTA XI: ' +
-  'es el único proyecto de la misma época, con las mismas herramientas, que tiene ' +
-  'el uso registrado (1.903 M de tokens y US$ 627 en 195 commits, unos 9,8 M por commit).';
+const METODO_COMMITS = {
+  en: 'Commits come from git. Usage per commit comes from GTA XI: it is the only project from the same ' +
+    'period, built with the same tools, with its usage on record (1,903M tokens and US$627 across 195 commits, about 9.8M per commit).',
+  es: 'Los commits salen de git. El consumo por commit, de GTA XI: ' +
+    'es el único proyecto de la misma época, con las mismas herramientas, que tiene ' +
+    'el uso registrado (1.903 M de tokens y US$ 627 en 195 commits, unos 9,8 M por commit).'
+};
 
 const PROYECTOS = [
   {
     titulo: 'Habita IA',
     modelos: [{ n:'Opus 5.5', p:90 }, { n:'Sonnet 5.5', p:5 }, { n:'Haiku 5.5', p:5 }],
-    tech: ['Edición de imágenes con IA', 'Video generativo', 'Supabase'],
-    ritmo: '488 commits en 38 días activos',
-    tokens: '~4.800 M',
-    costo: '~US$ 1.600',
+    tech: [{ en: 'AI image editing', es: 'Edición de imágenes con IA' }, { en: 'Generative video', es: 'Video generativo' }, 'Supabase'],
+    ritmo: { en: '488 commits in 38 active days', es: '488 commits en 38 días activos' },
+    tokens: 4800,
+    costo: 1600,
     metodo: METODO_COMMITS,
-    pitch: 'Amoblás con IA las fotos de la casa que vendés.',
+    pitch: { en: 'AI furnishes the photos of the home you’re selling.', es: 'Amoblás con IA las fotos de la casa que vendés.' },
     art: 'habita',
-    lead: 'Virtual staging para inmobiliarias: subís las fotos de una propiedad, o pegás el link de la publicación, y la IA la amuebla, la vacía o la convierte en video, lista para mandar por WhatsApp.',
+    lead: { en: 'Virtual staging for real estate agencies: upload a property’s photos, or paste the listing link, and AI furnishes it, empties it or turns it into a video, ready to send on WhatsApp.', es: 'Virtual staging para inmobiliarias: subís las fotos de una propiedad, o pegás el link de la publicación, y la IA la amuebla, la vacía o la convierte en video, lista para mandar por WhatsApp.' },
     items: [
-      { n: 'Una foto, muchas versiones', d: 'Ocho ambientes y diez estilos para amoblar, redecorar o vaciar sin tocar paredes, ventanas ni aberturas. Comparador antes y después, y descarga lista para publicar.' },
-      { n: 'Demos que se mandan por WhatsApp', d: 'Para cada inmobiliaria se arma una ficha con sus propias fotos ambientadas y un link único. El comprador recorre la propiedad y cambia el estilo de cada ambiente.' },
-      { n: 'Fotos que se mueven', d: 'Las fotos se convierten en recorridos y en videos verticales u horizontales, con música y la marca de la inmobiliaria.' },
-      { n: 'Y atrás, la máquina comercial', bullets: [
-        'Un panel donde cada inmobiliaria carga sus propiedades y publica su catálogo.',
-        'Créditos por foto y cobros con Mercado Pago.',
-        'Una cola de seguimiento que dice a quién escribirle hoy y qué mandarle, según lo que hizo con su demo.'
+      { n: { en: 'One photo, many versions', es: 'Una foto, muchas versiones' }, d: { en: 'Eight room types and ten styles to furnish, redecorate or empty a space without touching walls, windows or doors. Before-and-after slider, and downloads ready to publish.', es: 'Ocho ambientes y diez estilos para amoblar, redecorar o vaciar sin tocar paredes, ventanas ni aberturas. Comparador antes y después, y descarga lista para publicar.' } },
+      { n: { en: 'Demos you send on WhatsApp', es: 'Demos que se mandan por WhatsApp' }, d: { en: 'Each agency gets a page with its own photos staged and a unique link. Buyers walk through the property and switch the style of every room.', es: 'Para cada inmobiliaria se arma una ficha con sus propias fotos ambientadas y un link único. El comprador recorre la propiedad y cambia el estilo de cada ambiente.' } },
+      { n: { en: 'Photos that move', es: 'Fotos que se mueven' }, d: { en: 'Photos become walkthroughs and vertical or horizontal videos, with music and the agency’s branding.', es: 'Las fotos se convierten en recorridos y en videos verticales u horizontales, con música y la marca de la inmobiliaria.' } },
+      { n: { en: 'And behind it, the sales machine', es: 'Y atrás, la máquina comercial' }, bullets: [
+        { en: 'A dashboard where each agency uploads its properties and publishes its catalog.', es: 'Un panel donde cada inmobiliaria carga sus propiedades y publica su catálogo.' },
+        { en: 'Per-photo credits and payments through Mercado Pago.', es: 'Créditos por foto y cobros con Mercado Pago.' },
+        { en: 'A follow-up queue that says who to write to today and what to send, based on what they did with their demo.', es: 'Una cola de seguimiento que dice a quién escribirle hoy y qué mandarle, según lo que hizo con su demo.' }
       ]}
     ],
-    nota: 'Hecho junto con Facundo Gregorini. Los commits, los tokens y el equivalente en API son del proyecto entero, no solo de la parte de Axel.',
+    nota: { en: 'Built together with Facundo Gregorini. Commits, tokens and API equivalent cover the whole project, not just Axel’s part.', es: 'Hecho junto con Facundo Gregorini. Los commits, los tokens y el equivalente en API son del proyecto entero, no solo de la parte de Axel.' },
     link: 'https://www.habitaia.app/'
   },
   {
     titulo: 'TurnIA Salud',
     modelos: [{ n:'Opus 5.5', p:60 }, { n:'GPT (Codex)', p:40 }],
-    tech: ['Agentes de voz', 'WhatsApp', 'ElevenLabs'],
-    ritmo: '369 commits en 33 días activos',
-    tokens: '~3.600 M',
-    costo: '~US$ 1.200',
+    tech: [{ en: 'Voice agents', es: 'Agentes de voz' }, 'WhatsApp', 'ElevenLabs'],
+    ritmo: { en: '369 commits in 33 active days', es: '369 commits en 33 días activos' },
+    tokens: 3600,
+    costo: 1200,
     metodo: METODO_COMMITS,
-    pitch: 'Una IA atiende el teléfono del dentista y da turnos.',
+    pitch: { en: 'An AI answers the dentist’s phone and books visits.', es: 'Una IA atiende el teléfono del dentista y da turnos.' },
     art: 'turnia',
-    lead: 'Sofi, una recepcionista de IA que atiende el WhatsApp y el teléfono del consultorio las 24 horas: da turnos sobre la agenda real, los confirma, los mueve y les escribe a los pacientes para llenar los huecos. Ya atiende pacientes de verdad.',
+    lead: { en: 'Sofi is an AI receptionist who answers the practice’s WhatsApp and phone 24 hours a day: she books on the real calendar, confirms, reschedules, and writes to patients to fill the gaps. She already handles real patients.', es: 'Sofi, una recepcionista de IA que atiende el WhatsApp y el teléfono del consultorio las 24 horas: da turnos sobre la agenda real, los confirma, los mueve y les escribe a los pacientes para llenar los huecos. Ya atiende pacientes de verdad.' },
     items: [
-      { n: 'Habla como alguien de recepción', d: 'Por WhatsApp contesta en mensajes cortos, con el «escribiendo…» entre uno y otro, y entiende audios. Por teléfono es una voz que atiende, pregunta y agenda.' },
-      { n: 'Agenda en el sistema del consultorio', d: 'Se conecta con Smile Connect, el software de muchos odontólogos: lee los horarios libres, reserva y deja en la nota del turno la obra social, el plan y la ficha de salud.' },
-      { n: 'Y sale a buscar pacientes', bullets: [
-        'Lista de espera: si alguien cancela, le ofrece el lugar al siguiente.',
-        'Recordatorios, ausentes, controles atrasados y pacientes que hace mucho que no vienen.',
-        'Un panel con las charlas, los resúmenes y las tareas para el equipo.'
+      { n: { en: 'She talks like a receptionist', es: 'Habla como alguien de recepción' }, d: { en: 'On WhatsApp she replies in short messages, with “typing…” in between, and understands voice notes. On the phone she is a voice that picks up, asks and books.', es: 'Por WhatsApp contesta en mensajes cortos, con el «escribiendo…» entre uno y otro, y entiende audios. Por teléfono es una voz que atiende, pregunta y agenda.' } },
+      { n: { en: 'She books in the practice’s own system', es: 'Agenda en el sistema del consultorio' }, d: { en: 'She connects to Smile Connect, software many dentists use: she reads the open slots, books, and leaves the insurance, plan and health record in the appointment note.', es: 'Se conecta con Smile Connect, el software de muchos odontólogos: lee los horarios libres, reserva y deja en la nota del turno la obra social, el plan y la ficha de salud.' } },
+      { n: { en: 'And she goes looking for patients', es: 'Y sale a buscar pacientes' }, bullets: [
+        { en: 'Waitlist: if someone cancels, she offers the slot to the next person.', es: 'Lista de espera: si alguien cancela, le ofrece el lugar al siguiente.' },
+        { en: 'Reminders, no-shows, overdue checkups and patients who haven’t come in for a long time.', es: 'Recordatorios, ausentes, controles atrasados y pacientes que hace mucho que no vienen.' },
+        { en: 'A dashboard with conversations, summaries and tasks for the team.', es: 'Un panel con las charlas, los resúmenes y las tareas para el equipo.' }
       ]},
-      { n: 'Cada dentista recibe su demo', d: 'Para conseguir clientes, cada consultorio recibe un link con su propia Sofi, armada con los datos de su web, para probarla por WhatsApp o en una llamada.' }
+      { n: { en: 'Every dentist gets their own demo', es: 'Cada dentista recibe su demo' }, d: { en: 'To win customers, each practice gets a link to its own Sofi, built from its website’s information, to try on WhatsApp or on a call.', es: 'Para conseguir clientes, cada consultorio recibe un link con su propia Sofi, armada con los datos de su web, para probarla por WhatsApp o en una llamada.' } }
     ],
     link: 'https://turniasalud.app/'
   },
   {
     titulo: 'Maru Coach',
     modelos: [{ n:'Opus 5.5', p:85 }, { n:'GPT (Codex)', p:15 }],
-    tech: ['LLM con salida estructurada', 'Extensión de Chrome', 'Voz'],
-    ritmo: '274 commits en 19 días activos',
-    tokens: '~2.700 M',
-    costo: '~US$ 900',
+    tech: [{ en: 'LLM with structured output', es: 'LLM con salida estructurada' }, { en: 'Chrome extension', es: 'Extensión de Chrome' }, { en: 'Voice', es: 'Voz' }],
+    ritmo: { en: '274 commits in 19 active days', es: '274 commits en 19 días activos' },
+    tokens: 2700,
+    costo: 900,
     metodo: METODO_COMMITS,
-    pitch: 'Te busca trabajo y adapta tu CV a cada aviso.',
+    pitch: { en: 'It finds you jobs and tailors your résumé to each.', es: 'Te busca trabajo y adapta tu CV a cada aviso.' },
     art: 'maru',
-    lead: 'Coach de búsqueda laboral: encuentra avisos reales donde podés trabajar desde Argentina, te dice por qué encajás y te arma el CV, la carta y la práctica de entrevista para cada uno.',
+    lead: { en: 'A job search coach: it finds real openings you can work from Argentina, tells you why you fit, and builds the résumé, the cover letter and the interview practice for each one.', es: 'Coach de búsqueda laboral: encuentra avisos reales donde podés trabajar desde Argentina, te dice por qué encajás y te arma el CV, la carta y la práctica de entrevista para cada uno.' },
     items: [
-      { n: 'Encontrá tu trabajo', d: 'Subís tu CV, contás qué querés hacer y en qué condiciones, y Maru te ordena búsquedas reales con los motivos, las brechas y lo que falta confirmar.' },
-      { n: 'Todo a medida del aviso', bullets: [
-        'CV optimizado para los filtros automáticos, con 24 plantillas de una columna.',
-        'Carta de presentación, asunto del mail y mensaje corto para LinkedIn.',
-        'Video de presentación con teleprompter y devolución de cada toma: ritmo, muletillas, luz y mirada.',
-        'Entrevista simulada por voz, con informe y una respuesta más fuerte para cada pregunta.'
+      { n: { en: 'Find your job', es: 'Encontrá tu trabajo' }, d: { en: 'Upload your résumé, say what you want to do and on what terms, and Maru ranks real openings with the reasons, the gaps and what still needs confirming.', es: 'Subís tu CV, contás qué querés hacer y en qué condiciones, y Maru te ordena búsquedas reales con los motivos, las brechas y lo que falta confirmar.' } },
+      { n: { en: 'Everything tailored to the opening', es: 'Todo a medida del aviso' }, bullets: [
+        { en: 'A résumé optimized for automated filters, with 24 single-column templates.', es: 'CV optimizado para los filtros automáticos, con 24 plantillas de una columna.' },
+        { en: 'Cover letter, email subject line and a short LinkedIn message.', es: 'Carta de presentación, asunto del mail y mensaje corto para LinkedIn.' },
+        { en: 'Intro video with a teleprompter and feedback on every take: pace, filler words, lighting and eye contact.', es: 'Video de presentación con teleprompter y devolución de cada toma: ritmo, muletillas, luz y mirada.' },
+        { en: 'A mock interview by voice, with a report and a stronger answer for each question.', es: 'Entrevista simulada por voz, con informe y una respuesta más fuerte para cada pregunta.' }
       ]},
-      { n: 'Una extensión de Chrome', d: 'Cargás el CV una vez y en cualquier formulario de postulación un clic completa los campos. Vos revisás y mandás.' }
+      { n: { en: 'A Chrome extension', es: 'Una extensión de Chrome' }, d: { en: 'Load your résumé once and one click fills in the fields of any application form. You review and send.', es: 'Cargás el CV una vez y en cualquier formulario de postulación un clic completa los campos. Vos revisás y mandás.' } }
     ],
-    nota: 'Hecho junto con Facundo Gregorini. Los commits, los tokens y el equivalente en API son del proyecto entero, no solo de la parte de Axel.',
+    nota: { en: 'Built together with Facundo Gregorini. Commits, tokens and API equivalent cover the whole project, not just Axel’s part.', es: 'Hecho junto con Facundo Gregorini. Los commits, los tokens y el equivalente en API son del proyecto entero, no solo de la parte de Axel.' },
     link: 'https://www.marucoach.com/'
   },
   {
     titulo: 'Encendé una huellita',
-    modelos: [{ n:'Opus 5.5', p:100 }],
-    tech: ['Three.js', 'WebGL', 'Animación procedural'],
-    ritmo: '92 commits en 6 días',
-    tokens: '~900 M',
-    costo: '~US$ 300',
+    modelos: [{ n:'Opus 5.5', p:50 }, { n:'Opus 5.6', p:35 }, { n:'Sonnet 5.5', p:15 }],
+    tech: ['Three.js', 'WebGL', { en: 'Procedural animation', es: 'Animación procedural' }],
+    ritmo: { en: '215 commits in 15 active days', es: '215 commits en 15 días activos' },
+    tokens: 2100,
+    costo: 700,
     metodo: METODO_COMMITS,
-    pitch: 'Un jardín en 3D para recordar a tu mascota.',
+    pitch: { en: 'A 3D garden to remember the pet you miss.', es: 'Un jardín en 3D para recordar a tu mascota.' },
     art: 'huellita',
-    lead: 'Un jardín memorial en 3D, con estética de Día de Muertos, para encenderle una vela a la mascota que se fue. En el centro está Luca, el perro de Axel.',
+    lead: { en: 'The name means “light a little paw print”: a 3D memorial garden, inspired by the Day of the Dead, where you light a candle for a pet that’s gone. At its center is Luca, Axel’s dog.', es: 'Un jardín memorial en 3D, con estética de Día de Muertos, para encenderle una vela a la mascota que se fue. En el centro está Luca, el perro de Axel.' },
     items: [
-      { n: 'Se llega caminando', d: 'Arrancás del otro lado del río, cruzás el Puente del Arcoíris y entrás por un arco de cempasúchil. Adentro hay un muro de ventanitas, una por mascota, y una ofrenda en el medio.' },
-      { n: 'Los espíritus juegan', d: 'Cada mascota tiene su espíritu de luz: corre, se sienta, persigue la pelota que le tirás y sale a pasear con vos. También ves a los otros visitantes que están en el jardín en ese momento.' },
-      { n: 'Todo sale del código', bullets: [
-        'Ni un modelo 3D ni una textura bajada: el papel picado, las flores, las calaveritas y los 36 regalitos se arman con geometría.',
-        'La música y los sonidos se sintetizan en el navegador.',
-        'Un ascensor sube 99 pisos, hasta el cielo.'
+      { n: { en: 'You walk your way in', es: 'Se llega caminando' }, d: { en: 'You start across the river, cross the Rainbow Bridge and enter through a marigold arch. Inside there is a wall of little windows, one per pet, and an altar in the middle.', es: 'Arrancás del otro lado del río, cruzás el Puente del Arcoíris y entrás por un arco de cempasúchil. Adentro hay un muro de ventanitas, una por mascota, y una ofrenda en el medio.' } },
+      { n: { en: 'The spirits play', es: 'Los espíritus juegan' }, d: { en: 'Every pet has its own spirit of light: it runs, sits, chases the ball you throw and goes for walks with you. You also see the other visitors who are in the garden at that moment.', es: 'Cada mascota tiene su espíritu de luz: corre, se sienta, persigue la pelota que le tirás y sale a pasear con vos. También ves a los otros visitantes que están en el jardín en ese momento.' } },
+      { n: { en: 'Everything comes from code', es: 'Todo sale del código' }, bullets: [
+        { en: 'Not a single downloaded 3D model or texture: the paper banners, flowers, sugar skulls and 36 little gifts are built from geometry.', es: 'Ni un modelo 3D ni una textura bajada: el papel picado, las flores, las calaveritas y los 36 regalitos se arman con geometría.' },
+        { en: 'Music and sounds are synthesized in the browser.', es: 'La música y los sonidos se sintetizan en el navegador.' },
+        { en: 'An elevator climbs 99 floors, all the way to the sky.', es: 'Un ascensor sube 99 pisos, hasta el cielo.' }
       ]}
     ],
     link: 'https://encende-una-huellita.vercel.app/'
@@ -1340,80 +1370,80 @@ const PROYECTOS = [
     titulo: 'GTA XI · Conurbano',
     modelos: [{ n:'Opus 5.5' }, { n:'Haiku 4.5' }, { n:'GPT-6.1-Sol' }, { n:'GPT-5.6-Terra' }, { n:'GPT-6-Astra' }],
     usoRegistrado: true,
-    fuenteUso: 'Suma de los 7 registros de Claude y Codex aportados por Axel, del 1 al 5 de octubre de 2026: 1.902.898.900 tokens y US$ 627,29 de equivalente en API. Las filas con varios modelos no desglosan su participación; por eso no se asignan porcentajes. Los volúmenes originales están redondeados.',
-    tech: ['Three.js', 'Mapa real de OSM', 'WebGL'],
-    ritmo: '195 commits en 6 días activos',
-    tokens: '1.902,9 M',
-    costo: 'US$ 627,29',
-    pitch: 'El GTA VI pero versión conurbano bonae\u00ADrense.',
+    fuenteUso: { en: 'Sum of the 7 Claude and Codex usage logs provided by Axel, October 1–5, 2026: 1,902,898,900 tokens and US$627.29 in API equivalent. Rows with several models don’t break down each one’s share, so no percentages are given. The original volumes are rounded.', es: 'Suma de los 7 registros de Claude y Codex aportados por Axel, del 1 al 5 de octubre de 2026: 1.902.898.900 tokens y US$ 627,29 de equivalente en API. Las filas con varios modelos no desglosan su participación; por eso no se asignan porcentajes. Los volúmenes originales están redondeados.' },
+    tech: ['Three.js', { en: 'Real OSM map', es: 'Mapa real de OSM' }, 'WebGL'],
+    ritmo: { en: '195 commits in 6 active days', es: '195 commits en 6 días activos' },
+    tokens: 1902.9,
+    costo: 627.29,
+    pitch: { en: 'GTA VI, but set in the suburbs of Buenos Aires.', es: 'El GTA VI pero versión conurbano bonae\u00ADrense.' },
     art: 'gta',
-    lead: 'Juego de mundo abierto en el navegador, alrededor de la estación Temperley. Nada de motor ni assets comprados: las casas, los trenes y la gente se generan por código.',
+    lead: { en: 'An open-world game in the browser, set around Temperley station in Greater Buenos Aires. No engine and no bought assets: the houses, the trains and the people are generated by code.', es: 'Juego de mundo abierto en el navegador, alrededor de la estación Temperley. Nada de motor ni assets comprados: las casas, los trenes y la gente se generan por código.' },
     items: [
-      { n: 'El mapa es Temperley de verdad', d: '1,2 km alrededor de la estación bajados de Overture Maps y OpenStreetMap: las calles con su nombre y su ancho, las vías, los andenes y casi 3.000 edificios con su forma real. Los negocios que existen tienen su cartel.' },
-      { n: 'Lo que pasa en la calle', bullets: [
-        'Trapitos que te cobran por dejar el auto, y te lo rayan si no pagás.',
-        'Motochorros que te piden el celular: se lo das, te resistís o salís corriendo.',
-        'Cortes de calle con gomas quemándose y marchas que traban el tránsito.',
-        'Los trenes del Roca pasan de verdad, con barrera y campana. Si te agarra, perdiste.'
+      { n: { en: 'The map is the real Temperley', es: 'El mapa es Temperley de verdad' }, d: { en: '1.2 km around the station, pulled from Overture Maps and OpenStreetMap: streets with their names and widths, tracks, platforms and almost 3,000 buildings in their real shape. Shops that exist have their sign.', es: '1,2 km alrededor de la estación bajados de Overture Maps y OpenStreetMap: las calles con su nombre y su ancho, las vías, los andenes y casi 3.000 edificios con su forma real. Los negocios que existen tienen su cartel.' } },
+      { n: { en: 'What happens on the street', es: 'Lo que pasa en la calle' }, bullets: [
+        { en: '“Trapitos” who charge you for parking, and scratch your car if you don’t pay.', es: 'Trapitos que te cobran por dejar el auto, y te lo rayan si no pagás.' },
+        { en: 'Motorbike thieves who want your phone: hand it over, fight back or run.', es: 'Motochorros que te piden el celular: se lo das, te resistís o salís corriendo.' },
+        { en: 'Roadblocks with burning tires and marches that jam the traffic.', es: 'Cortes de calle con gomas quemándose y marchas que traban el tránsito.' },
+        { en: 'The Roca line trains really run, with barriers and bells. Get hit and you lose.', es: 'Los trenes del Roca pasan de verdad, con barrera y campana. Si te agarra, perdiste.' }
       ]},
-      { n: 'Corre en el celular', d: 'Se instala como app en iPhone y Android con service worker, y arranca en calidad baja si detecta un teléfono. La rueda del mouse acerca y aleja la cámara.' }
+      { n: { en: 'It runs on your phone', es: 'Corre en el celular' }, d: { en: 'It installs as an app on iPhone and Android with a service worker, and starts in low quality when it detects a phone. The mouse wheel zooms the camera in and out.', es: 'Se instala como app en iPhone y Android con service worker, y arranca en calidad baja si detecta un teléfono. La rueda del mouse acerca y aleja la cámara.' } }
     ],
-    nota: 'Juego propio en la rama main de axellaban/GTA, iniciado desde cero. Commits y días activos verificados al 06/10/2026; uso de Claude y Codex registrado del 01 al 05/10.',
+    nota: { en: 'An original game on the main branch of axellaban/GTA, started from scratch. Commits and active days checked on October 6, 2026; Claude and Codex usage recorded October 1–5.', es: 'Juego propio en la rama main de axellaban/GTA, iniciado desde cero. Commits y días activos verificados al 06/10/2026; uso de Claude y Codex registrado del 01 al 05/10.' },
     link: 'https://gta-6-conurba.vercel.app/'
   },
   {
     titulo: 'Almost Real Street Fighter',
     tech: ['Computer Vision', 'MediaPipe Pose', 'Canvas 2D'],
-    pitch: 'Peleás contra Ryu moviendo el cuerpo frente a la cámara.',
+    pitch: { en: 'Fight Ryu with your own body, in front of a camera.', es: 'Peleás contra Ryu moviendo el cuerpo frente a la cámara.' },
     art: 'fighter',
-    lead: 'Te parás de costado frente a la webcam y peleás contra Ryu con piñas, patadas y bloqueos de verdad. La cámara te lee el cuerpo y Ryu aparece dibujado al lado tuyo, escalado a tu altura.',
+    lead: { en: 'You stand side-on to the webcam and fight Ryu with real punches, kicks and blocks. The camera reads your body and Ryu is drawn next to you, scaled to your height.', es: 'Te parás de costado frente a la webcam y peleás contra Ryu con piñas, patadas y bloqueos de verdad. La cámara te lee el cuerpo y Ryu aparece dibujado al lado tuyo, escalado a tu altura.' },
     items: [
-      { n: 'Cómo te lee', d: 'MediaPipe Pose sigue los puntos del cuerpo en el navegador. Las piñas salen de la velocidad de la muñeca, las patadas del tobillo que levantás, y el bloqueo de cruzar los brazos.' },
-      { n: 'De dónde sale', d: 'Lo construyó Aviva Miraguttman en el hackathon de Anthropic por el lanzamiento de Claude Fable 5.1: una hora de trabajo, US$ 25 de tokens, y lo ganó. Cada round queda registrado cuadro por cuadro, y lo balanceó con esos registros a lo largo de diez rondas.' }
+      { n: { en: 'How it reads you', es: 'Cómo te lee' }, d: { en: 'MediaPipe Pose tracks your body’s points in the browser. Punches come from wrist speed, kicks from the ankle you raise, and blocks from crossing your arms.', es: 'MediaPipe Pose sigue los puntos del cuerpo en el navegador. Las piñas salen de la velocidad de la muñeca, las patadas del tobillo que levantás, y el bloqueo de cruzar los brazos.' } },
+      { n: { en: 'Where it comes from', es: 'De dónde sale' }, d: { en: 'Aviva Miraguttman built it at Anthropic’s hackathon for the Claude Fable 5.1 launch: one hour of work, US$25 in tokens, and it won. Every round is logged frame by frame, and those logs were used to balance the fight over ten rounds.', es: 'Lo construyó Aviva Miraguttman en el hackathon de Anthropic por el lanzamiento de Claude Fable 5.1: una hora de trabajo, US$ 25 de tokens, y lo ganó. Cada round queda registrado cuadro por cuadro, y lo balanceó con esos registros a lo largo de diez rondas.' } }
     ],
-    nota: 'No es un proyecto propio: es un fork de avivamiraguttman/almost-real-street-fighter. Lo de Axel son 2 commits (20 líneas de configuración) para que deployara en Vercel. Está acá porque vale la pena jugarlo, con el crédito donde corresponde. Los sprites de Ryu son de Capcom.',
+    nota: { en: 'Not an original project: it is a fork of avivamiraguttman/almost-real-street-fighter. Axel’s part is 2 commits (20 lines of configuration) to deploy it on Vercel. It is here because it is worth playing, with credit where it is due. Ryu’s sprites belong to Capcom.', es: 'No es un proyecto propio: es un fork de avivamiraguttman/almost-real-street-fighter. Lo de Axel son 2 commits (20 líneas de configuración) para que deployara en Vercel. Está acá porque vale la pena jugarlo, con el crédito donde corresponde. Los sprites de Ryu son de Capcom.' },
     link: 'https://almost-real-street-fighter.vercel.app/'
   },
   {
-    titulo: 'Copiloto de Entrevistas',
+    titulo: { en: 'Interview Copilot', es: 'Copiloto de Entrevistas' },
     modelos: [{ n:'Opus 5', p:50 }, { n:'Sonnet 5', p:35 }, { n:'Fable 5.1', p:15 }],
-    tech: ['Transcripción en vivo', 'Streaming LLM'],
-    ritmo: '171 commits en 20 días',
-    tokens: '~380 M',
-    costo: '~US$ 380',
-    familia: 'Universo Loro',
-    pitch: 'Te sopla qué responder mientras te hacen una entrevista.',
+    tech: [{ en: 'Live transcription', es: 'Transcripción en vivo' }, { en: 'LLM streaming', es: 'Streaming LLM' }],
+    ritmo: { en: '171 commits in 20 days', es: '171 commits en 20 días' },
+    tokens: 380,
+    costo: 380,
+    familia: { en: 'Loro Universe', es: 'Universo Loro' },
+    pitch: { en: 'It whispers your answers during a job interview.', es: 'Te sopla qué responder mientras te hacen una entrevista.' },
     art: 'copiloto',
-    lead: 'Asistente de respuestas en tiempo real para entrevistas, discovery calls y reuniones: escucha lo que te preguntan y te tira la respuesta en pantalla, anclada a tu perfil.',
+    lead: { en: 'A real-time answer assistant for interviews, discovery calls and meetings: it listens to what you’re asked and puts the answer on screen, grounded in your profile.', es: 'Asistente de respuestas en tiempo real para entrevistas, discovery calls y reuniones: escucha lo que te preguntan y te tira la respuesta en pantalla, anclada a tu perfil.' },
     items: [
-      { n: 'Cómo funciona', bullets: [
-        'Transcripción en streaming con Deepgram Nova-2 en español, por WebSocket directo desde el navegador.',
-        'Corta por fin de frase y Gemini escribe la respuesta en bullets, mientras la llamada sigue.',
-        'De que termina la pregunta a que arranca la respuesta: entre 1,2 y 1,5 segundos.'
+      { n: { en: 'How it works', es: 'Cómo funciona' }, bullets: [
+        { en: 'Streaming transcription in Spanish with Deepgram Nova-2, over a WebSocket straight from the browser.', es: 'Transcripción en streaming con Deepgram Nova-2 en español, por WebSocket directo desde el navegador.' },
+        { en: 'It cuts at the end of each sentence and Gemini writes the answer in bullets while the call goes on.', es: 'Corta por fin de frase y Gemini escribe la respuesta en bullets, mientras la llamada sigue.' },
+        { en: 'From the end of the question to the start of the answer: 1.2 to 1.5 seconds.', es: 'De que termina la pregunta a que arranca la respuesta: entre 1,2 y 1,5 segundos.' }
       ]},
-      { n: 'Dos modos de escuchar', d: 'El micrófono del celular apoyado al lado de la notebook, o el audio directo de la pestaña de Meet o Zoom. Mobile-first, con wake lock para que no se apague la pantalla.' },
-      { n: 'Las claves no viajan', d: 'La API key de Deepgram nunca llega al navegador: el server emite un token efímero de 60 segundos. La de Gemini vive solo del lado del servidor.' }
+      { n: { en: 'Two ways to listen', es: 'Dos modos de escuchar' }, d: { en: 'Your phone’s microphone next to the laptop, or audio straight from the Meet or Zoom tab. Mobile-first, with a wake lock so the screen stays on.', es: 'El micrófono del celular apoyado al lado de la notebook, o el audio directo de la pestaña de Meet o Zoom. Mobile-first, con wake lock para que no se apague la pantalla.' } },
+      { n: { en: 'The keys stay put', es: 'Las claves no viajan' }, d: { en: 'The Deepgram API key never reaches the browser: the server issues a 60-second token. Gemini’s key lives only on the server.', es: 'La API key de Deepgram nunca llega al navegador: el server emite un token efímero de 60 segundos. La de Gemini vive solo del lado del servidor.' } }
     ],
     link: 'https://loreado.vercel.app/copiloto'
   },
   {
-    titulo: 'Simulacro de Entrevistas',
+    titulo: { en: 'Mock Interview', es: 'Simulacro de Entrevistas' },
     modelos: [{ n:'Opus 5', p:60 }, { n:'Sonnet 5', p:40 }],
-    tech: ['Transcripción en vivo', 'Voz sintética', 'Visión'],
-    ritmo: '137 commits en 12 días',
-    tokens: '~300 M',
-    costo: '~US$ 300',
-    familia: 'Universo Loro',
-    pitch: 'Practicás una entrevista con una IA y te corrige después.',
+    tech: [{ en: 'Live transcription', es: 'Transcripción en vivo' }, { en: 'Synthetic voice', es: 'Voz sintética' }, { en: 'Vision', es: 'Visión' }],
+    ritmo: { en: '137 commits in 12 days', es: '137 commits en 12 días' },
+    tokens: 300,
+    costo: 300,
+    familia: { en: 'Loro Universe', es: 'Universo Loro' },
+    pitch: { en: 'Practice an interview with an AI and get corrected after.', es: 'Practicás una entrevista con una IA y te corrige después.' },
     art: 'simulacro',
-    lead: 'Entrevista simulada con un entrevistador de IA que te ve, te escucha y te aprieta. Al final te arma el informe.',
+    lead: { en: 'A mock interview with an AI interviewer that sees you, listens and puts you on the spot. At the end it writes your report.', es: 'Entrevista simulada con un entrevistador de IA que te ve, te escucha y te aprieta. Al final te arma el informe.' },
     items: [
-      { n: 'El entrevistador', d: 'Le pasás la empresa, el puesto, tu CV y el tipo de entrevista (técnica, comportamiento, HR o general). Pregunta de a una, y si la respuesta sale vaga no la deja pasar: pide el ejemplo concreto, el número, qué habrías hecho distinto.' },
-      { n: 'El informe', bullets: [
-        'Puntaje de 0 a 100, nivel y veredicto: si en esa entrevista avanzabas de ronda o no.',
-        'Cinco indicadores: claridad, estructura, fit con el puesto, confianza y comunicación.',
-        'Pregunta por pregunta, qué faltó y una respuesta ideal escrita en primera persona con tu perfil real, lista para decir en voz alta.',
-        'Como es hablada, también mide la entrega: muletillas, divagues y respuestas que se cortan.'
+      { n: { en: 'The interviewer', es: 'El entrevistador' }, d: { en: 'Give it the company, the role, your résumé and the type of interview (technical, behavioral, HR or general). It asks one question at a time and won’t let a vague answer slide: it wants the concrete example, the number, what you would have done differently.', es: 'Le pasás la empresa, el puesto, tu CV y el tipo de entrevista (técnica, comportamiento, HR o general). Pregunta de a una, y si la respuesta sale vaga no la deja pasar: pide el ejemplo concreto, el número, qué habrías hecho distinto.' } },
+      { n: { en: 'The report', es: 'El informe' }, bullets: [
+        { en: 'A score from 0 to 100, a level and a verdict: whether you would have made the next round.', es: 'Puntaje de 0 a 100, nivel y veredicto: si en esa entrevista avanzabas de ronda o no.' },
+        { en: 'Five indicators: clarity, structure, fit for the role, confidence and communication.', es: 'Cinco indicadores: claridad, estructura, fit con el puesto, confianza y comunicación.' },
+        { en: 'Question by question, what was missing and an ideal answer in first person based on your real profile, ready to say out loud.', es: 'Pregunta por pregunta, qué faltó y una respuesta ideal escrita en primera persona con tu perfil real, lista para decir en voz alta.' },
+        { en: 'Because it is spoken, it also measures delivery: filler words, rambling and answers that trail off.', es: 'Como es hablada, también mide la entrega: muletillas, divagues y respuestas que se cortan.' }
       ]}
     ],
     link: 'https://loreado.vercel.app/mock'
@@ -1421,22 +1451,22 @@ const PROYECTOS = [
   {
     titulo: 'Envía un Lorito',
     modelos: [{ n:'Opus 5', p:50 }, { n:'Sonnet 5', p:35 }, { n:'Fable 5.1', p:15 }],
-    tech: ['Geolocalización', 'Mapas', 'Notificaciones push'],
-    ritmo: '84 commits en 10 días',
-    tokens: '~240 M',
-    costo: '~US$ 240',
-    familia: 'Universo Loro',
-    pitch: 'Mandás un mensaje y un pájaro lo lleva volando, lento.',
+    tech: [{ en: 'Geolocation', es: 'Geolocalización' }, { en: 'Maps', es: 'Mapas' }, { en: 'Push notifications', es: 'Notificaciones push' }],
+    ritmo: { en: '84 commits in 10 days', es: '84 commits en 10 días' },
+    tokens: 240,
+    costo: 240,
+    familia: { en: 'Loro Universe', es: 'Universo Loro' },
+    pitch: { en: 'You send a message and a bird delivers it, slowly.', es: 'Mandás un mensaje y un pájaro lo lleva volando, lento.' },
     art: 'lorito',
-    lead: 'El ave despega desde tu ubicación real y hasta que no aterriza en el nido de la otra persona, el mensaje no existe del otro lado.',
+    lead: { en: 'The bird takes off from your real location, and until it lands in the other person’s nest, the message doesn’t exist on their side.', es: 'El ave despega desde tu ubicación real y hasta que no aterriza en el nido de la otra persona, el mensaje no existe del otro lado.' },
     items: [
-      { n: 'Seis aves, un canje', d: 'Cuanto más rápido vuela, menos le entra en la cabeza. El perico hace 90 km/h pero solo 120 caracteres; el guacamayo, 25 km/h y 2000. Elegir el ave es parte del mensaje.' },
-      { n: 'Tarda en serio', d: 'Cruzar la ciudad son entre 5 y 21 minutos. Buenos Aires a Montevideo, entre 2 y 8 horas. A Dublín, entre 5 y 18 días. Esa es la idea.' },
-      { n: 'Y no siempre llega lo que escribiste', bullets: [
-        'La cotorra va repitiendo el mensaje en voz alta todo el viaje y se le mezcla: teléfono descompuesto con alas.',
-        'El perico se enamora a mitad de camino, se queda dando vueltas y llega tarde, con el mensaje retocado por ella, firma incluida.',
-        'La paloma explota en confeti. El cuervo apaga la pantalla y le tira plumas encima.',
-        'El 0,2% de los loros no llega nunca. Es poco. No es cero.'
+      { n: { en: 'Six birds, one trade-off', es: 'Seis aves, un canje' }, d: { en: 'The faster it flies, the less it can remember. The parakeet does 90 km/h but only 120 characters; the macaw, 25 km/h and 2,000. Choosing the bird is part of the message.', es: 'Cuanto más rápido vuela, menos le entra en la cabeza. El perico hace 90 km/h pero solo 120 caracteres; el guacamayo, 25 km/h y 2000. Elegir el ave es parte del mensaje.' } },
+      { n: { en: 'It really takes that long', es: 'Tarda en serio' }, d: { en: 'Crossing the city takes 5 to 21 minutes. Buenos Aires to Montevideo, 2 to 8 hours. To Dublin, 5 to 18 days. That’s the idea.', es: 'Cruzar la ciudad son entre 5 y 21 minutos. Buenos Aires a Montevideo, entre 2 y 8 horas. A Dublín, entre 5 y 18 días. Esa es la idea.' } },
+      { n: { en: 'And what you wrote doesn’t always arrive', es: 'Y no siempre llega lo que escribiste' }, bullets: [
+        { en: 'The monk parakeet repeats the message out loud the whole way and scrambles it: a game of telephone with wings.', es: 'La cotorra va repitiendo el mensaje en voz alta todo el viaje y se le mezcla: teléfono descompuesto con alas.' },
+        { en: 'The parakeet falls in love halfway, lingers, and arrives late, with the message touched up by its sweetheart, signature included.', es: 'El perico se enamora a mitad de camino, se queda dando vueltas y llega tarde, con el mensaje retocado por ella, firma incluida.' },
+        { en: 'The pigeon explodes into confetti. The crow turns the screen dark and drops feathers on it.', es: 'La paloma explota en confeti. El cuervo apaga la pantalla y le tira plumas encima.' },
+        { en: '0.2% of the parrots never arrive. That’s not many. It’s not zero.', es: 'El 0,2% de los loros no llega nunca. Es poco. No es cero.' }
       ]}
     ],
     link: 'https://enviaunlorito.vercel.app/'
@@ -1444,55 +1474,103 @@ const PROYECTOS = [
   {
     titulo: 'Loro Run',
     modelos: [{ n:'GPT-6-Astra', p:100 }],
-    tech: ['Computer Vision', 'Pose estimation', '3D en el navegador'],
-    ritmo: '4 commits en 2 días',
-    tokens: '~11 M',
+    tech: ['Computer Vision', 'Pose estimation', { en: '3D in the browser', es: '3D en el navegador' }],
+    ritmo: { en: '4 commits in 2 days', es: '4 commits en 2 días' },
+    tokens: 11,
     prompts: '1',
-    familia: 'Universo Loro',
-    pitch: 'Jugás moviendo el cuerpo: la cámara te lee los movi\u00ADmientos.',
+    familia: { en: 'Loro Universe', es: 'Universo Loro' },
+    pitch: { en: 'Play by moving your body: the camera reads you.', es: 'Jugás moviendo el cuerpo: la cámara te lee los movi\u00ADmientos.' },
     art: 'fitness',
-    lead: 'Runner en primera persona: la carrera avanza sola y vos seguís al guacamayo por el templo de las alas moviendo el cuerpo.',
+    lead: { en: 'A first-person runner: the race moves on its own and you follow the macaw through the temple of wings by moving your body.', es: 'Runner en primera persona: la carrera avanza sola y vos seguís al guacamayo por el templo de las alas moviendo el cuerpo.' },
     items: [
-      { n: 'Cuatro gestos', d: 'Izquierda, derecha, agacharse y salto, leídos de la cámara. Modo sin impacto: levantar una rodilla reemplaza el salto.' },
-      { n: 'Se calibra antes de arrancar', d: 'Un asistente chequea que estés entero en el encuadre, la altura, el centro y que estés quieto. Las alas se anclan a tus hombros y van ganando color con cada repetición confirmada.' },
-      { n: 'Todo corre en tu máquina', d: 'MediaPipe Pose Landmarker con 33 puntos, en el navegador con WASM y GPU. El video de la cámara no se graba ni sale para ningún servidor.' }
+      { n: { en: 'Four moves', es: 'Cuatro gestos' }, d: { en: 'Left, right, duck and jump, read from the camera. Low-impact mode: raising a knee replaces the jump.', es: 'Izquierda, derecha, agacharse y salto, leídos de la cámara. Modo sin impacto: levantar una rodilla reemplaza el salto.' } },
+      { n: { en: 'It calibrates before you start', es: 'Se calibra antes de arrancar' }, d: { en: 'An assistant checks that your whole body is in frame, your height, that you’re centered and that you’re still. The wings attach to your shoulders and gain color with every confirmed rep.', es: 'Un asistente chequea que estés entero en el encuadre, la altura, el centro y que estés quieto. Las alas se anclan a tus hombros y van ganando color con cada repetición confirmada.' } },
+      { n: { en: 'It all runs on your machine', es: 'Todo corre en tu máquina' }, d: { en: 'MediaPipe Pose Landmarker with 33 points, in the browser with WASM and GPU. The camera video is never recorded or sent to any server.', es: 'MediaPipe Pose Landmarker con 33 puntos, en el navegador con WASM y GPU. El video de la cámara no se graba ni sale para ningún servidor.' } }
     ],
     link: 'https://el-loro-corre.vercel.app/'
   },
   {
-    titulo: 'Dashboard eCommerce Day 2026',
+    titulo: { en: 'eCommerce Day 2026 Dashboard', es: 'Dashboard eCommerce Day 2026' },
     modelos: [{ n:'Opus 5', p:60 }, { n:'Sonnet 5', p:40 }],
-    tech: ['Transcripción en vivo', 'Tiempo real', 'Fact checking'],
-    ritmo: '67 commits en 13 días',
-    tokens: '~200 M',
-    costo: '~US$ 200',
-    pitch: 'Una IA escucha a quien presenta y lo puntúa.',
+    tech: [{ en: 'Live transcription', es: 'Transcripción en vivo' }, { en: 'Real time', es: 'Tiempo real' }, 'Fact checking'],
+    ritmo: { en: '67 commits in 13 days', es: '67 commits en 13 días' },
+    tokens: 200,
+    costo: 200,
+    pitch: { en: 'An AI listens to whoever is pitching and scores them.', es: 'Una IA escucha a quien presenta y lo puntúa.' },
     art: 'eday',
     items: [
-      { n: 'Human Judge', d: 'Los jurados puntuaban a cada equipo por criterio de cada competición en un formulario, y eso se reflejaba en el tablero: indicadores, radar chart y podio. 🏎️🏆' },
+      { n: 'Human Judge', d: { en: 'The judges scored each team on every competition’s criteria in a form, and the board reflected it: indicators, radar chart and podium. 🏎️🏆', es: 'Los jurados puntuaban a cada equipo por criterio de cada competición en un formulario, y eso se reflejaba en el tablero: indicadores, radar chart y podio. 🏎️🏆' } },
       { n: 'AI Judge', bullets: [
-        'Transcript en tiempo real, con menos de 1 segundo de latencia.',
-        'Fact checking en vivo, con heatmap sobre el transcript: datos fundados, de dudosa procedencia y muy subjetivados.',
-        'Indicadores y radar chart moviéndose a medida que se desarrollaba el pitch.',
-        'Preguntas idóneas generadas en tiempo real para hacerle al presentador.',
-        'Al terminar cada pitch, la ficha completa: puntaje, fortalezas, debilidades y veredicto.'
+        { en: 'Real-time transcript, with under 1 second of latency.', es: 'Transcript en tiempo real, con menos de 1 segundo de latencia.' },
+        { en: 'Live fact checking, with a heatmap over the transcript: well-founded, doubtful and highly subjective claims.', es: 'Fact checking en vivo, con heatmap sobre el transcript: datos fundados, de dudosa procedencia y muy subjetivados.' },
+        { en: 'Indicators and a radar chart moving as the pitch unfolded.', es: 'Indicadores y radar chart moviéndose a medida que se desarrollaba el pitch.' },
+        { en: 'Relevant questions for the presenter, generated in real time.', es: 'Preguntas idóneas generadas en tiempo real para hacerle al presentador.' },
+        { en: 'At the end of each pitch, the full report: score, strengths, weaknesses and verdict.', es: 'Al terminar cada pitch, la ficha completa: puntaje, fortalezas, debilidades y veredicto.' }
       ]}
     ],
     link: 'https://eday-2026-argentina-demo-day.vercel.app/ai-unified-commerce'
   },
   {
-    titulo: 'Arquitectura Transformer',
+    titulo: { en: 'Transformer Architecture', es: 'Arquitectura Transformer' },
     modelos: [{ n:'GPT-6-Astra', p:100 }],
     tech: ['3D / WebGL', 'Blender'],
-    ritmo: '7 commits en 1 día',
-    tokens: '~17 M',
-    nota: 'Fork del proyecto de Peter Gostev, construido con GPT-6-Astra en Codex — esa sesión registró 83,7 M de tokens medidos hasta publicarse. Lo de acá encima es la traducción al español, la narración y una página de diagnóstico.',
-    pitch: 'En 3D: cómo cambió la IA por dentro desde 2018.',
+    ritmo: { en: '7 commits in 1 day', es: '7 commits en 1 día' },
+    tokens: 17,
+    nota: { en: 'A fork of Peter Gostev’s project, built with GPT-6-Astra in Codex — that session logged 83.7M tokens before publishing. What was added here is the Spanish translation, the narration and a diagnostics page.', es: 'Fork del proyecto de Peter Gostev, construido con GPT-6-Astra en Codex — esa sesión registró 83,7 M de tokens medidos hasta publicarse. Lo de acá encima es la traducción al español, la narración y una página de diagnóstico.' },
+    pitch: { en: 'In 3D: how AI has changed inside since 2018.', es: 'En 3D: cómo cambió la IA por dentro desde 2018.' },
     art: 'astra',
-    lead: 'Render 3D que compara el paper de DeepSeek v4.1 Flash con el modelo origen de los transformers de 2018.',
+    lead: { en: 'A 3D render comparing the DeepSeek v4.1 Flash paper with the 2018 model the transformers came from.', es: 'Render 3D que compara el paper de DeepSeek v4.1 Flash con el modelo origen de los transformers de 2018.' },
     link: 'https://transformer-architecture.vercel.app/'
   }
 ];
+
+/* ── Idioma ──────────────────────────────────────────────────────
+   Ingles por defecto, siempre: no se mira el idioma del navegador. Si el
+   visitante elige español, se recuerda en su navegador. */
+let lang = 'en';
+try{ if(localStorage.getItem('lab_lang') === 'es') lang = 'es'; }catch(e){ /* sin storage: ingles */ }
+
+const t  = (v) => (v && typeof v === 'object') ? v[lang] : v;
+
+const ESTATICOS_ES = {
+  h1:  'Mi sueño era ser <span data-hl="underline" data-hl-color="#D4612A">científico loco</span> y tener un <span data-hl="highlight" data-hl-color="rgba(225,94,63,0.22)">laboratorio como el de Dexter</span>.',
+  sub: 'Hoy gracias a la IA voy plasmando casi toda mi curiosidad en <span class="nw">experimentos&nbsp;🔬🧫</span>',
+  mom: '<span class="lbl">Mom Test</span> Si le contás a tu mamá en <span class="nw">8-10 palabras</span> y entiende ' +
+       '<span class="nw">¡pasó el test!</span> <span class="nw">Nada de buzzwords&nbsp;👩‍🔬</span>'
+};
+const ESTATICOS_EN = {};
+Object.keys(ESTATICOS_ES).forEach(id => { ESTATICOS_EN[id] = document.getElementById(id).innerHTML; });
+
+const UI = {
+  titulo:      { en: document.title, es: 'A13I Lab — Laboratorio impulsado por la curiosidad' },
+  meme:        { en: 'Dexter’s Laboratory', es: 'El laboratorio de Dexter' },
+  cambiar:     { en: 'Ver en español', es: 'View in English' },
+  cerrar:      { en: 'Close details', es: 'Cerrar detalle' },
+  modelos:     { en: 'Models', es: 'Modelos' },
+  aprox:       { en: 'approx.', es: 'aprox.' },
+  registrados: { en: 'on record', es: 'registrados' },
+  estimados:   { en: 'estimated', es: 'estimados' },
+  tecnologia:  { en: 'Tech', es: 'Tecnología' },
+  ritmo:       { en: 'Pace', es: 'Ritmo' },
+  equivalente: { en: 'Equivalent', es: 'Equivalente' },
+  enApi:       { en: 'at API prices', es: 'en API' },
+  deDonde:     { en: 'Where this number comes from', es: 'De dónde sale este número' },
+  fuente:      { en: 'Source of the record', es: 'Fuente del registro' },
+  comoSeEstima:{ en: 'How it’s estimated', es: 'Cómo se estima' },
+  metodoHoras: { en: 'Hours of work come from git timestamps. The usage rate comes from Claude Code’s usage panel.',
+                 es: 'Las horas de trabajo salen de los timestamps de git. La tasa de consumo, del panel de uso de Claude Code.' },
+  paraComparar:{ en: 'For comparison', es: 'Para comparar' },
+  benchmark:   { en: 'The most cited public case of 2026: a developer measured <b>10,000M tokens in 8 months</b> — US$15,000 at API prices, ' +
+                     'US$800 paid with a subscription. That is ~1,250M a month; the Interview Copilot project is estimated at 380M.',
+                 es: 'El caso público más citado de 2026: un desarrollador midió <b>10.000 M de tokens en 8 meses</b> — US$ 15.000 a precio de API, ' +
+                     'US$ 800 pagados con suscripción. Son ~1.250 M por mes; el proyecto Copiloto de Entrevistas se estima en 380 M.' }
+};
+
+const nro = (n, dec) => n.toLocaleString(lang === 'es' ? 'es-AR' : 'en-US',
+  { minimumFractionDigits: dec, maximumFractionDigits: dec });
+/* Los registrados llevan sus decimales; los estimados van redondos y con ~ */
+const fmtTokens = (p) => (p.usoRegistrado ? '' : '~') + nro(p.tokens, p.usoRegistrado ? 1 : 0) + (lang === 'es' ? ' M' : 'M');
+const fmtCosto  = (p) => (p.usoRegistrado ? '' : '~') + (lang === 'es' ? 'US$ ' : 'US$') + nro(p.costo, p.usoRegistrado ? 2 : 0);
 
 /* ── Render ──────────────────────────────────────────────────── */
 const esc = (v) => String(v == null ? '' : v)
@@ -1502,10 +1580,10 @@ const esc = (v) => String(v == null ? '' : v)
 const urlLabel = (u) => esc(String(u).replace(/^https?:\/\//, '').replace(/\/$/, ''));
 
 function itemHTML(it){
-  const bullets = (it.bullets || []).map(b => '<li>' + esc(b) + '</li>').join('');
+  const bullets = (it.bullets || []).map(b => '<li>' + esc(t(b)) + '</li>').join('');
   return '<li>' +
-    (it.n ? '<span class="n">' + esc(it.n) + '</span>' : '') +
-    (it.d ? '<span class="d">' + esc(it.d) + '</span>' : '') +
+    (it.n ? '<span class="n">' + esc(t(it.n)) + '</span>' : '') +
+    (it.d ? '<span class="d">' + esc(t(it.d)) + '</span>' : '') +
     (bullets ? '<ul class="bullets">' + bullets + '</ul>' : '') +
   '</li>';
 }
@@ -1521,7 +1599,7 @@ function cardHTML(p, i){
         '<span class="art-inner">' + art + '</span>' +
         '<span class="plus" aria-hidden="true">+</span>' +
       '</span>' +
-      '<span class="body"><span class="pitch">' + esc(p.pitch) + '</span></span>' +
+      '<span class="body"><span class="pitch">' + esc(t(p.pitch)) + '</span></span>' +
     '</button>' +
   '</article>';
 }
@@ -1542,7 +1620,7 @@ function barraModelos(modelos, registrado){
     '<b>' + esc(m.n) + '</b>' + (conReparto ? ' ' + m.p + '%' : '') + '</span>'
   ).join('');
   return '<div class="tech-modelos">' +
-    '<span class="tech-l">Modelos <span class="mt-aprox">' + (registrado ? 'registrados' : 'aprox.') + '</span></span>' +
+    '<span class="tech-l">' + t(UI.modelos) + ' <span class="mt-aprox">' + t(registrado ? UI.registrados : UI.aprox) + '</span></span>' +
     (conReparto ? '<span class="mbar">' + barra + '</span>' : '') +
     '<span class="mleg">' + leyenda + '</span>' +
   '</div>';
@@ -1552,14 +1630,14 @@ function fichaTecnica(p){
   /* De lo medido a lo estimado. La credibilidad se gana en ese orden:
      primero lo que sale de git, despues lo que se infiere de eso. */
   const celdas = [];
-  if(p.tech && p.tech.length) celdas.push({ l:'Tecnología', v:p.tech.join(' · ') });
-  if(p.ritmo) celdas.push({ l:'Ritmo', v:p.ritmo });
+  if(p.tech && p.tech.length) celdas.push({ l:t(UI.tecnologia), v:p.tech.map(t).join(' · ') });
+  if(p.ritmo) celdas.push({ l:t(UI.ritmo), v:t(p.ritmo) });
   if(p.prompts) celdas.push({ l:'Prompts', v:p.prompts });
   if(p.tokens) celdas.push({
-    l:'Tokens <span class="mt-aprox">' + (p.usoRegistrado ? 'registrados' : 'estimados') + '</span>' +
+    l:'Tokens <span class="mt-aprox">' + t(p.usoRegistrado ? UI.registrados : UI.estimados) + '</span>' +
       '<button class="info" type="button" aria-expanded="false" aria-controls="bench"' +
-      ' aria-label="De dónde sale este número">i</button>', v:p.tokens });
-  if(p.costo) celdas.push({ l:'Equivalente <span class="mt-aprox">en API</span>', v:p.costo });
+      ' aria-label="' + t(UI.deDonde) + '">i</button>', v:fmtTokens(p) });
+  if(p.costo) celdas.push({ l:t(UI.equivalente) + ' <span class="mt-aprox">' + t(UI.enApi) + '</span>', v:fmtCosto(p) });
 
   const modelos = (p.modelos && p.modelos.length) ? barraModelos(p.modelos, p.usoRegistrado) : '';
   const fila = celdas.length
@@ -1567,22 +1645,16 @@ function fichaTecnica(p){
         '<span class="tech-cel"><span class="tech-l">' + c.l + '</span>' +
         '<span class="tech-v">' + esc(c.v) + '</span></span>').join('') + '</div>'
     : '';
-  const nota = p.nota ? '<p class="tech-nota">' + esc(p.nota) + '</p>' : '';
+  const nota = p.nota ? '<p class="tech-nota">' + esc(t(p.nota)) + '</p>' : '';
 
   /* La referencia publica contra la que se contrasta la estimacion. Sale de
      la "i" de la celda de Tokens; se explica en CLAUDE.md. */
   const bench = p.tokens
     ? '<div class="bench" id="bench" role="note" hidden>' +
-        (p.fuenteUso ? '<span><span class="bl">Fuente del registro</span>' + esc(p.fuenteUso) + '</span>' :
-        '<span><span class="bl">Cómo se estima</span>' +
-        (p.metodo ? esc(p.metodo) :
-        'Las horas de trabajo salen de los timestamps de git. La tasa de consumo, ' +
-        'del panel de uso de Claude Code.') + '</span>' +
-        '<span><span class="bl">Para comparar</span>' +
-        'El caso público más citado de 2026: un desarrollador midió ' +
-        '<b>10.000 M de tokens en 8 meses</b> — US$ 15.000 a precio de API, ' +
-        'US$ 800 pagados con suscripción. Son ~1.250 M por mes; el proyecto ' +
-        'Copiloto de Entrevistas se estima en 380 M.</span>') +
+        (p.fuenteUso
+          ? '<span><span class="bl">' + t(UI.fuente) + '</span>' + esc(t(p.fuenteUso)) + '</span>'
+          : '<span><span class="bl">' + t(UI.comoSeEstima) + '</span>' + esc(t(p.metodo || UI.metodoHoras)) + '</span>' +
+            '<span><span class="bl">' + t(UI.paraComparar) + '</span>' + t(UI.benchmark) + '</span>') +
       '</div>'
     : '';
 
@@ -1601,13 +1673,13 @@ function overlayHTML(p, i){
         '<div>' +
           '<span class="meta ov-meta">' +
             '<span class="num">' + String(i + 1).padStart(2, '0') + '</span>' +
-            (p.familia ? '<span class="familia">' + esc(p.familia) + '</span>' : '') +
+            (p.familia ? '<span class="familia">' + esc(t(p.familia)) + '</span>' : '') +
           '</span>' +
-          '<h3>' + esc(p.titulo) + '</h3>' +
+          '<h3>' + esc(t(p.titulo)) + '</h3>' +
         '</div>' +
-        '<button class="close" type="button" aria-label="Cerrar detalle">&#10005;</button>' +
+        '<button class="close" type="button" aria-label="' + t(UI.cerrar) + '">&#10005;</button>' +
       '</div>' +
-      (p.lead ? '<p class="lead">' + esc(p.lead) + '</p>' : '') +
+      (p.lead ? '<p class="lead">' + esc(t(p.lead)) + '</p>' : '') +
       (items ? '<ul class="items">' + items + '</ul>' : '') +
       '<div class="ov-foot">' +
         fichaTecnica(p) +
@@ -1644,7 +1716,29 @@ const MEME_SRC = '/assets/exploding-chemicals-dexter.gif';
 })();
 
 const grid = document.getElementById('grid');
-grid.innerHTML = PROYECTOS.map(cardHTML).join('');
+const langBtn = document.getElementById('lang');
+
+/* Pinta la pagina en el idioma actual. No toca el layout: eso es de
+   relayout(), que la primera vez llega por boot(). */
+function pintar(){
+  const textos = lang === 'es' ? ESTATICOS_ES : ESTATICOS_EN;
+  Object.keys(textos).forEach(id => { document.getElementById(id).innerHTML = textos[id]; });
+  document.documentElement.lang = lang === 'es' ? 'es-AR' : 'en';
+  document.title = t(UI.titulo);
+  document.getElementById('memeImg').alt = t(UI.meme);
+  langBtn.setAttribute('aria-label', t(UI.cambiar));
+  grid.innerHTML = PROYECTOS.map(cardHTML).join('');
+}
+pintar();
+
+langBtn.addEventListener('click', () => {
+  lang = lang === 'es' ? 'en' : 'es';
+  try{ localStorage.setItem('lab_lang', lang); }catch(e){ /* no se recuerda, pero cambia igual */ }
+  pintar();
+  fit();
+  hlSetup();   // el h1 es nuevo: hay que volver a dibujarle los trazos
+  if(window.gtag) gtag('event', 'lab_idioma', { idioma: lang });
+});
 
 const backdrop = document.createElement('div');
 backdrop.className = 'backdrop';
@@ -1682,8 +1776,12 @@ function fitOverlay(){
    gesto natural para volver es el boton atras del navegador: sin esto te
    sacaba del sitio en vez de cerrar la ficha. De paso cada proyecto queda
    con su propia URL, asi se puede compartir el link a uno solo. */
-const slug = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+const slug = (txt) => String(txt).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/* La URL y el nombre en GA salen siempre del titulo en español: los links ya
+   compartidos siguen andando y las metricas no se parten en dos idiomas. */
+const nombre = (p) => (typeof p.titulo === 'object') ? p.titulo.es : p.titulo;
 
 let enHistorial = false;
 
@@ -1720,7 +1818,7 @@ function abrir(i){
   if(!p) return;
   /* Cambiar de ficha con una ya abierta reemplaza la entrada, no apila otra:
      si no, atras te haria recorrer todas las que miraste. */
-  const url = '#' + slug(p.titulo);
+  const url = '#' + slug(nombre(p));
   try{
     if(enHistorial) history.replaceState({ lab: i }, '', url);
     else { history.pushState({ lab: i }, '', url); enHistorial = true; }
@@ -1734,7 +1832,7 @@ function abrir(i){
    no pasaba por aca y no se registraba ninguna — que son justamente las que
    llegan de compartir el link. `origen` distingue una de otra. */
 function trackApertura(p, origen){
-  if(window.gtag) gtag('event', 'lab_proyecto_abierto', { proyecto: p.titulo, origen: origen });
+  if(window.gtag) gtag('event', 'lab_proyecto_abierto', { proyecto: nombre(p), origen: origen, idioma: lang });
 }
 
 function cerrar(){
@@ -1933,7 +2031,7 @@ function boot(){
   /* Si el link venia apuntando a un proyecto, se abre solo */
   const h = decodeURIComponent((location.hash || '').slice(1));
   if(h){
-    const i = PROYECTOS.findIndex(p => slug(p.titulo) === h);
+    const i = PROYECTOS.findIndex(p => slug(nombre(p)) === h);
     if(i >= 0){
       /* Entrando por link, replaceState solo no alcanza: no deja entrada a la
          cual volver, y la X terminaba sacandote del sitio. Se arma el par

@@ -8,6 +8,7 @@ Landing del laboratorio de Axel Laban: experimentos, MVP funcionales y productos
 - **Premisa de diseño:** **una sola pantalla, sin scroll.** Todo entra siempre: logo, título, bajada y las fichas de todos los proyectos. El detalle de cada uno está plegado y se abre al tocar la ficha.
 - **Tecnología:** HTML/CSS/JS puros, un solo archivo, sin build, sin bundler, sin framework. Deploy en Vercel.
 - **Contexto global:** las reglas de negocio (ICP, marca, voz, decisiones) viven en la raíz global, `../01-estrategia.md` a `../05-decisiones.md`. Leerlos antes de tocar copy.
+- **Idioma:** inglés por defecto, español con el toggle `EN / ES` (ver «Los dos idiomas»).
 - **Repos hermanos:** `a13i-accelerator` (DWY + lead magnets) y `a13i` / a13i-partner (DFY + conversión). De ahí sale el sistema de diseño.
 
 ## 📂 Estructura
@@ -20,7 +21,8 @@ a13i-lab/
 │   ├── exploding-chemicals-dexter.gif   # el meme del encabezado
 │   ├── mom.png        # la madre de Dexter, recortada — la usa la nota del Mom Test
 │   ├── mom.jpg        # el original que subió Axel; de acá salió el .png, la página no lo usa
-│   └── og-lab.jpg     # la preview de compartir, dibujada acá (ver abajo)
+│   ├── og-lab-en.jpg  # la preview de compartir que usa la página, en inglés (ver abajo)
+│   └── og-lab.jpg     # la anterior, en español; la página ya no la usa
 ├── favicon/        # mismo set que accelerator
 └── README.md
 ```
@@ -84,6 +86,19 @@ Al pie hay una sola nota (`.momtest`): la madre de Dexter recortada más una lí
 
 No hay header fijo, nav, filtros ni footer. Agregar cualquiera de esas cosas rompe la premisa de la pantalla única.
 
+## 🌐 Los dos idiomas (26-12-2026)
+
+La página sale **siempre en inglés**; no se mira el idioma del navegador. Arriba a la derecha hay un toggle chico, `EN / ES` (`.lang`), a la altura del logo y en `position:absolute` para no sacarle alto al `fit()`. La elección se guarda en `localStorage` (`lab_lang`).
+
+- **En `PROYECTOS`, cada texto es un par `{ en:'…', es:'…' }`**, uno al lado del otro. Lo que es igual en los dos (nombres propios, `Three.js`) va como string suelto. `t()` elige. ⚠️ Un texto en español sin par sale en español también en la versión en inglés, y no avisa.
+- **Los textos fijos** (h1, bajada, Mom Test) están en inglés en el HTML; su versión en español, en `ESTATICOS_ES`. Las etiquetas del detalle, en `UI`.
+- **`tokens` y `costo` son números** (millones y dólares): `fmtTokens()` y `fmtCosto()` les ponen el `~` y el formato: `~4.800 M` / `~4,800M`.
+- **La URL y el nombre en GA salen siempre del título en español** (`nombre()`), así los links ya compartidos siguen andando y las métricas no se parten. El evento suma `idioma`, y el toggle dispara `lab_idioma`.
+- Los nombres de producto no se traducen (Encendé una huellita, Envía un Lorito); los descriptivos sí (Interview Copilot, Mock Interview).
+- En inglés se usa el apóstrofo tipográfico (`’`): así no hay que escapar los strings.
+- **Al sumar una ficha hay que medir los dos idiomas.** Hoy los dos entran sin scroll ni recorte en los siete viewports.
+- La `og:image`, el título y la descripción para compartir están solo en inglés: los scrapers no corren JS.
+
 ## 🔒 Cómo se garantiza que entre todo sin scroll
 
 Dos escalas, las dos manejadas por JS, las dos con búsqueda binaria:
@@ -103,24 +118,24 @@ Todo sale del array `PROYECTOS` en el `<script>` de `index.html`. Es la única f
 
 ```js
 {
-  titulo:  'Copiloto de Entrevistas',             // obligatorio — se ve solo en el detalle
-  pitch:   'Te sopla qué responder mientras te hacen una entrevista.',  // obligatorio
-  familia: 'Universo Loro',                       // opcional — etiqueta, solo en el detalle
-  lead:    'Primera línea del detalle.',          // opcional
+  titulo:  { en: 'Interview Copilot', es: 'Copiloto de Entrevistas' },   // obligatorio — se ve solo en el detalle
+  pitch:   { en: 'It whispers…', es: 'Te sopla qué responder…' },        // obligatorio
+  familia: { en: 'Loro Universe', es: 'Universo Loro' },                 // opcional — etiqueta, solo en el detalle
+  lead:    { en: '…', es: '…' },                  // opcional
   items: [                                        // opcional — sub-productos o versiones
-    { n: 'Nombre', d: 'Qué es, en una línea.' },
-    { n: 'Otra versión', bullets: ['Detalle uno.', 'Detalle dos.'] }
+    { n: { en, es }, d: { en, es } },
+    { n: { en, es }, bullets: [{ en, es }, { en, es }] }
   ],
   link:    'https://…',                           // opcional
   // — ficha técnica, todo opcional —
   modelos: [{ n:'Opus 5', p:60 }, { n:'Sonnet 5', p:40 }],  // ⚠️ objetos {n,p}, no strings.
                                                   //    p es el porcentaje y tiene que sumar 100
-  tech:    ['Computer Vision', 'MediaPipe'],      // 2 o 3 palabras clave
-  ritmo:   '67 commits en 13 días',               // de git (ver la salvedad abajo)
-  tokens:  '~3 M',                                // estimación
-  costo:   '~US$ 2',                              // los tokens a precio de lista de la API
+  tech:    ['Three.js', { en: 'Live transcription', es: 'Transcripción en vivo' }],  // 2 o 3
+  ritmo:   { en: '67 commits in 13 days', es: '67 commits en 13 días' },  // de git (ver la salvedad abajo)
+  tokens:  380,                                   // número, en millones — estimación
+  costo:   380,                                   // número, en dólares — los tokens a precio de API
   prompts: '1',                                   // solo si fue uno o dos
-  nota:    'Es un fork de…',                      // aclaración al pie del detalle
+  nota:    { en: 'A fork of…', es: 'Es un fork de…' },  // aclaración al pie del detalle
   art:    'copiloto',                             // clave de ART (arte generado)
   imagen: '/assets/loro.webp'                     // opcional — si está, reemplaza al arte
 }
@@ -134,7 +149,7 @@ Reglas:
 - `modelos` / `tech` / `ritmo` / `tokens` / `costo` arman la ficha técnica al pie del detalle: una barra con el reparto de modelos y debajo una grilla de celdas. **El orden va de lo medido a lo estimado** — tecnología y ritmo salen de los repos, tokens y equivalente se infieren de eso. La credibilidad se gana en ese orden: primero lo que se puede verificar, y recién ahí la estimación.
 - `ritmo` son commits y días activos. Es el dato más legible de la ficha — cuando Axel describe un proyecto no dice "27 M de tokens", dice "estuve dos semanas". **Los días siempre salen de git; los commits también, salvo en Copiloto y Simulacro**, que comparten repo y llevan un prorrateo (está explicado en la sección de tokens). No lo presentes como "exacto de git" sin esa salvedad.
 - **`modelos` es de memoria de Axel, y la página lo marca "aprox."** El patrón que él describe: casi siempre Opus 5, con Sonnet 5 alrededor del 40%, y Sonnet nunca falta cuando hay algún modelo de Claude. ⚠️ **GTA XI rompe ese patrón: es 100% Opus 5.5**, confirmado por él. El patrón describe los proyectos de julio a septiembre, no es una regla. Simulacro y el Dashboard son solo Opus + Sonnet (sin Fable). Loro Run y Arquitectura Transformer son 100% GPT-6-Astra. El reparto exacto donde entra Fable (15%) es una suposición, no un dato que él haya dado.
-- **`tokens` es una estimación y la página lo dice** (la etiqueta es "Tokens estimados"). Ver abajo de dónde sale. Al lado lleva una **`i`** que abre una nota flotante (`.bench`) con el método en una línea y el benchmark público contra el que se contrasta. Aparece sola cuando el proyecto tiene `tokens`; el texto está hardcodeado en `fichaTecnica()`, así que **si cambian las cifras hay que actualizar el "380 M" que menciona la nota**.
+- **`tokens` es una estimación y la página lo dice** (la etiqueta es "Tokens estimados"). Ver abajo de dónde sale. Al lado lleva una **`i`** que abre una nota flotante (`.bench`) con el método en una línea y el benchmark público contra el que se contrasta. Aparece sola cuando el proyecto tiene `tokens`; el texto está en `UI.benchmark`, en los dos idiomas, así que **si cambian las cifras hay que actualizar el "380 M" que menciona la nota**.
 - Todo el contenido pasa por `esc()` antes de entrar al DOM. No romper eso al agregar campos.
 
 ## 🖼️ El arte de las fichas
@@ -195,12 +210,14 @@ La nota del Mom Test usa `assets/mom.png`. El original que subió Axel (`mom.jpg
 
 ### La preview de compartir (`og:image`)
 
-`assets/og-lab.jpg`, 2400×1260 (el doble de los 1200×630 estándar, para que no se vea blando en pantallas retina). **Es ilustración propia, no un frame del dibujito:** un matraz explotando entre dos tubos de ensayo, en la paleta del sitio, con el wordmark, el título y el mismo subrayado de roughjs del H1. Dexter aparece nombrado en el texto, no dibujado — una cosa es un meme adentro de la página y otra es que la tarjeta que representa el sitio en WhatsApp o LinkedIn sea material de un tercero.
+`assets/og-lab-en.jpg`, 2400×1260 (el doble de los 1200×630 estándar, para que no se vea blando en pantallas retina). **Es ilustración propia, no un frame del dibujito:** un matraz explotando entre dos tubos de ensayo, en la paleta del sitio, con el wordmark, el título y el mismo subrayado de roughjs del H1. Dexter aparece nombrado en el texto, no dibujado — una cosa es un meme adentro de la página y otra es que la tarjeta que representa el sitio en WhatsApp o LinkedIn sea material de un tercero.
 
 **Cómo se rehace.** No se edita el JPG, se regenera. La fuente está en el scratchpad de la sesión que lo creó, pero reconstruirlo es directo: un HTML de 1200×630 con el diseño, y una captura con Playwright a `deviceScaleFactor: 2`. Dos detalles que hacen falta si el entorno bloquea CDNs:
 
 - Las tipografías salen de npm, no de Google Fonts: `npm pack geist` y `npm pack @fontsource/space-grotesk`, y se declaran con `@font-face` apuntando a los `.woff2` locales. Sin eso el render sale con la fuente del sistema y no matchea la marca.
 - Para el subrayado, `npm pack roughjs@4.6.6` y se sirve el `bundled/rough.js` local.
+
+La versión en inglés se hizo sobre la original: se borró la zona del texto interpolando el fondo y se escribió encima. **Si se cambia, va con otro nombre de archivo:** `/assets/` se sirve con caché `immutable` de un año.
 
 Se exporta a JPEG progresivo con calidad 90: queda en ~180 KB, contra 1,6 MB del PNG. Ningún scraper se queja de eso.
 
@@ -227,7 +244,7 @@ Se dibuja después de `document.fonts.ready` (si no, queda desalineado) y se red
 1. Sin build tooling: HTML/CSS/JS plano.
 2. Un solo archivo: estilos en `<style>` dentro del `<head>`, lógica en `<script>` al final del `<body>`.
 3. Variables CSS para todo el color; medidas en `em` para que `--s` pueda escalar todo.
-4. Español rioplatense, voz de Axel. Respetar el "filtro anti-IA" de `../03-marca-y-voz.md`.
+4. Todo texto visible va en inglés y en español. El español es rioplatense, voz de Axel; el inglés, igual de directo. Respetar el "filtro anti-IA" de `../03-marca-y-voz.md`.
 5. JS vanilla. Única dependencia externa: roughjs.
 6. Responsive real hasta 390px; `prefers-reduced-motion` respetado (corta las animaciones del arte y las transiciones).
 7. Sin tests ni linter: seguir el estilo existente por convención.
@@ -346,11 +363,12 @@ dólares  = commits de main × US$ 3,22    (US$ 627,29 / 195)
 | Habita IA | 488 | 38 | ~4.800 M | ~US$ 1.600 |
 | TurnIA Salud | 369 | 33 | ~3.600 M | ~US$ 1.200 |
 | Maru Coach | 274 | 19 | ~2.700 M | ~US$ 900 |
-| Encendé una huellita | 92 | 6 | ~900 M | ~US$ 300 |
+| Encendé una huellita *(al 24-12-2026)* | 215 | 15 | ~2.100 M | ~US$ 700 |
 
+- **Encendé una huellita se actualizó el 26-12-2026.** Pasó de 92 a 215 commits. Modelos según los `Co-Authored-By`: 92 de Opus 5.5, 27 de Sonnet 5.5 y 69 que dicen solo «Claude», todos del 21 al 24/12. Axel confirmó que usó Opus 5.6, que salió el 21/12, así que esos 69 se le asignan: 49/37/14, que la ficha redondea a **50/35/15**. Opus 5.6 cuesta lo mismo que 5.5 (US$ 4 / 20, caché US$ 0,20, según fuentes secundarias), por eso el dólar por commit no cambia. El repo tiene otra rama por defecto, atrasada: contar siempre `origin/main`.
 - **Los commits son los de `origin/main`, sin merges ni bots** (`maru-match-bot`, `qa-bot`, Vercel). No se cuentan todas las ramas: cada PR se mergea con squash y el mismo trabajo aparecería dos veces (en `amoblaia` serían 873 en vez de 488).
 - **Los días activos** son los días con commits en main, en hora de Argentina.
-- **Contraste:** los cuatro suman ~12.000 M en las 6,5 semanas que van del 13/10 al 28/11, unos 1.800 M por semana. La semana del GTA registró 1.903 M en 5 días. Cierra: es el mismo ritmo, repartido entre cuatro proyectos.
+- **Contraste (con los números del 28-11):** los cuatro suman ~12.000 M en las 6,5 semanas que van del 13/10 al 28/11, unos 1.800 M por semana. La semana del GTA registró 1.903 M en 5 días. Cierra: es el mismo ritmo, repartido entre cuatro proyectos.
 - **El equivalente ya mezcla Claude y Codex**, porque el de GTA también los mezclaba. Por eso Turnia, con ~40% de Codex, lleva dólar igual.
 - **Cada ficha lo explica en la `i`:** el campo `metodo` reemplaza el texto de «Cómo se estima» (la constante `METODO_COMMITS` en `index.html`).
 - **El reparto de modelos sale de los repos, no de la memoria de Axel:** los `Co-Authored-By` de los commits (casi todo Opus 5.5) y las ramas `codex/` contra las `claude/` (en `turniasalud` hay 61 contra 36). Los nombres de los modelos de Codex no quedan en git: la ficha dice «GPT (Codex)».
